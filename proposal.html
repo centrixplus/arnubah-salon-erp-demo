@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposal · Arnubah & Dabdoob ERP — Centrix Plus</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --primary: #1a3d6e;
+    --primary-light: #2a5a9e;
+    --accent: #d4a017;
+    --text: #2c3e50;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --bg: #f8fafc;
+    --success: #16a34a;
+    --danger: #dc2626;
+  }
+  html { font-size: 14px; }
+  body {
+    font-family: "Helvetica Neue", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.55;
+  }
+  .doc {
+    max-width: 920px;
+    margin: 0 auto;
+    background: #fff;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.06);
+  }
+
+  /* HEADER */
+  .hero {
+    background: linear-gradient(135deg, #0f2341 0%, #1a3d6e 50%, #2a5a9e 100%);
+    color: #fff;
+    padding: 50px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    right: -100px; top: -100px;
+    width: 400px; height: 400px;
+    background: rgba(212,160,23,0.12);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    left: -80px; bottom: -120px;
+    width: 280px; height: 280px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+  .hero-content { position: relative; z-index: 2; }
+  .brand-row { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 36px; }
+  .logo-block { display: flex; align-items: center; gap: 14px; }
+  .logo-mark {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, var(--accent), #f0c14b);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 22px; color: #1a3d6e;
+    box-shadow: 0 4px 14px rgba(212,160,23,0.4);
+  }
+  .logo-text { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; }
+  .logo-text .plus { color: var(--accent); }
+  .logo-tagline { font-size: 11px; opacity: 0.7; letter-spacing: 2px; text-transform: uppercase; }
+  .doc-meta { text-align: right; font-size: 12px; opacity: 0.85; }
+  .doc-meta strong { display: block; font-size: 11px; opacity: 0.7; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; }
+
+  .hero h1 {
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+  .hero h1 .accent { color: var(--accent); }
+  .hero-sub { font-size: 16px; opacity: 0.85; margin-bottom: 28px; max-width: 600px; }
+  .pill-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    display: inline-block;
+    padding: 6px 14px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .pill.gold { background: var(--accent); color: #1a3d6e; border-color: var(--accent); font-weight: 700; }
+
+  .prepared-strip {
+    background: rgba(0,0,0,0.18);
+    padding: 14px 60px;
+    display: flex; justify-content: space-between;
+    font-size: 12px;
+    color: rgba(255,255,255,0.85);
+  }
+  .prepared-strip strong { color: #fff; display: block; font-size: 11px; opacity: 0.7; margin-bottom: 2px; text-transform: uppercase; letter-spacing: 1px; }
+
+  /* CONTENT */
+  .section { padding: 40px 60px; border-bottom: 1px solid var(--border); }
+  .section:last-child { border-bottom: none; }
+  .section-num {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  h2 {
+    font-size: 24px;
+    color: var(--primary);
+    margin-bottom: 14px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+  h3 {
+    font-size: 16px;
+    color: var(--primary);
+    margin: 20px 0 8px;
+    font-weight: 700;
+  }
+  p { margin-bottom: 12px; color: #374151; }
+  ul { margin: 8px 0 14px 20px; }
+  li { margin-bottom: 4px; }
+  strong { color: var(--text); }
+
+  /* Highlight callout */
+  .callout {
+    background: linear-gradient(to right, #fef3c7, #fde68a);
+    border-left: 4px solid var(--accent);
+    padding: 14px 20px;
+    border-radius: 4px;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  .callout strong { color: #78350f; }
+
+  /* Comparison table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 13px;
+  }
+  th, td {
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    background: #f1f5f9;
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  table.compare th:first-child { width: 38%; }
+  table.compare td.us { background: #ecfdf5; color: #065f46; font-weight: 600; }
+  table.compare td.them { background: #fef2f2; color: #991b1b; }
+
+  /* Module cards */
+  .module-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .module {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--primary);
+    padding: 14px 16px;
+    border-radius: 4px;
+  }
+  .module h4 {
+    color: var(--primary);
+    font-size: 14px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .module .badge { background: var(--accent); color: #1a3d6e; padding: 2px 8px; border-radius: 10px; font-size: 10px; font-weight: 700; }
+  .module ul { margin: 4px 0 0 18px; font-size: 12px; }
+  .module li { margin-bottom: 2px; color: #4b5563; }
+
+  /* Pricing block */
+  .pricing-table {
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 20px 0;
+  }
+  .pricing-table th {
+    background: var(--primary);
+    color: #fff;
+    padding: 14px;
+    font-size: 13px;
+  }
+  .pricing-table td { padding: 12px 14px; }
+  .pricing-table tr.total {
+    background: #fef3c7;
+    font-weight: 800;
+    font-size: 16px;
+  }
+  .pricing-table tr.total td { color: var(--primary); }
+  .pricing-table .price { text-align: right; font-weight: 700; color: var(--primary); }
+
+  .price-summary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: #fff;
+    padding: 28px;
+    border-radius: 12px;
+    text-align: center;
+    margin: 24px 0;
+  }
+  .price-summary .label { font-size: 13px; opacity: 0.85; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+  .price-summary .amount { font-size: 48px; font-weight: 800; letter-spacing: -1px; }
+  .price-summary .amount small { font-size: 22px; opacity: 0.7; font-weight: 500; }
+  .price-summary .terms { font-size: 12px; opacity: 0.85; margin-top: 8px; }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    margin: 16px 0;
+    padding-left: 30px;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 9px; top: 5px; bottom: 5px;
+    width: 2px;
+    background: var(--border);
+  }
+  .phase {
+    position: relative;
+    padding: 8px 0 18px 24px;
+  }
+  .phase::before {
+    content: "";
+    position: absolute;
+    left: -28px; top: 10px;
+    width: 14px; height: 14px;
+    background: var(--accent);
+    border-radius: 50%;
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 2px var(--primary);
+  }
+  .phase strong { color: var(--primary); display: block; }
+  .phase .week { font-size: 11px; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+  .phase ul { margin-top: 4px; font-size: 12.5px; }
+
+  /* Why us cards */
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .why-card {
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 18px;
+    text-align: center;
+    border: 1px solid var(--border);
+  }
+  .why-card .ico { font-size: 28px; margin-bottom: 8px; display: block; }
+  .why-card strong { color: var(--primary); display: block; margin-bottom: 4px; }
+  .why-card p { font-size: 12px; color: var(--muted); margin: 0; }
+
+  /* Architecture diagram */
+  .arch-diagram {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    margin: 16px 0;
+    text-align: center;
+  }
+  .arch-box {
+    display: inline-block;
+    padding: 10px 20px;
+    background: var(--primary);
+    color: #fff;
+    border-radius: 6px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .arch-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+  .arch-mod {
+    background: #fff;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    min-width: 120px;
+  }
+  .arch-mod.custom { background: var(--accent); border-color: var(--accent); color: #1a3d6e; }
+  .arch-line { color: var(--muted); font-size: 18px; margin: 4px 0; }
+
+  /* CTA / Footer */
+  .cta {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: #fff;
+    padding: 36px 60px;
+    text-align: center;
+  }
+  .cta h2 { color: #fff; margin-bottom: 8px; }
+  .cta p { color: rgba(255,255,255,0.9); margin-bottom: 18px; }
+  .cta .signature { display: flex; justify-content: center; gap: 36px; margin-top: 24px; flex-wrap: wrap; font-size: 13px; }
+  .cta .signature div strong { display: block; color: var(--accent); margin-bottom: 2px; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
+
+  .footer {
+    background: #0f2341;
+    color: rgba(255,255,255,0.7);
+    padding: 24px 60px;
+    font-size: 12px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .footer strong { color: var(--accent); }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  @media print {
+    body { background: #fff; }
+    .doc { box-shadow: none; max-width: 100%; }
+    .section { page-break-inside: avoid; }
+    .hero, .cta { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+  @media (max-width: 720px) {
+    .hero, .section, .cta, .footer, .prepared-strip { padding: 28px 24px; }
+    .hero h1 { font-size: 28px; }
+    .module-grid, .why-grid, .grid-2 { grid-template-columns: 1fr; }
+    .price-summary .amount { font-size: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="doc">
+
+  <!-- ============= HERO ============= -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="brand-row">
+        <div class="logo-block">
+          <div class="logo-mark">C</div>
+          <div>
+            <div class="logo-text">Centrix<span class="plus">Plus</span></div>
+            <div class="logo-tagline">ERP · WEB · CLOUD</div>
+          </div>
+        </div>
+        <div class="doc-meta">
+          <strong>Proposal No.</strong>
+          CXP-2026-0426-AD<br>
+          <strong style="margin-top:8px;">Date</strong>
+          26 April 2026<br>
+          <strong style="margin-top:8px;">Valid for</strong>
+          30 days
+        </div>
+      </div>
+
+      <h1>Multi-Branch Salon ERP<br><span class="accent">+ E-Commerce Platform</span></h1>
+      <p class="hero-sub">
+        A complete, single-panel solution for <strong style="color:#fff;">Arnubah &amp; Dabdoob</strong> —
+        unifying salon operations, staff commissions, inventory, accounts, and online sales across all branches.
+      </p>
+
+      <div class="pill-row">
+        <span class="pill gold">★ Built on Odoo Community</span>
+        <span class="pill">Multi-Branch</span>
+        <span class="pill">Commission Engine</span>
+        <span class="pill">KNET / MyFatoorah / Tap</span>
+        <span class="pill">Arabic / English RTL</span>
+        <span class="pill">8–10 Weeks Delivery</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="prepared-strip">
+    <div><strong>Prepared for</strong>Arnubah &amp; Dabdoob — Salon Chain (Kuwait)</div>
+    <div><strong>Prepared by</strong>Centrix Plus IT Solutions</div>
+  </div>
+
+  <!-- ============= 1. EXECUTIVE SUMMARY ============= -->
+  <section class="section">
+    <div class="section-num">01 · EXECUTIVE SUMMARY</div>
+    <h2>One Panel. Every Branch. Total Control.</h2>
+    <p>
+      Arnubah &amp; Dabdoob is growing across multiple branches in Kuwait. Managing services, staff commissions,
+      walk-in billing, inventory, and an online store — across 4+ locations — needs a system that runs as one,
+      not as separate tools stitched together.
+    </p>
+    <p>
+      We propose a centralized ERP + E-commerce platform built on <strong>Odoo Community</strong> with custom
+      salon-specific modules — delivered in <strong>8–10 weeks</strong>, fully Arabic/English, integrated with
+      KNET, MyFatoorah and Tap, for a fixed price of <strong style="color:var(--accent);">3,500 KWD</strong>.
+    </p>
+
+    <div class="callout">
+      <strong>Why this matters:</strong> A custom-coded build (ASP.NET / Laravel) ties you to one vendor's code
+      forever. Odoo is a globally-supported, open-source ERP used by 7+ million businesses — any developer
+      worldwide can maintain it. <strong>Your investment stays portable.</strong>
+    </div>
+  </section>
+
+  <!-- ============= 2. SCOPE ============= -->
+  <section class="section">
+    <div class="section-num">02 · SCOPE OF WORK</div>
+    <h2>What's Included</h2>
+    <p>The system covers every requirement from your brief — implemented as one unified platform:</p>
+
+    <div class="module-grid">
+      <div class="module">
+        <h4>🏬 Multi-Branch Management</h4>
+        <ul>
+          <li>Unlimited branches</li>
+          <li>Branch-wise services, staff, inventory, sales</li>
+          <li>Branch performance comparison reports</li>
+        </ul>
+      </div>
+      <div class="module">
+        <h4>✂️ Service Catalog</h4>
+        <ul>
+          <li>Haircut, beard, color, kids, packages</li>
+          <li>Branch-wise pricing (different rates per branch)</li>
+          <li>Service duration + barber assignment rules</li>
+        </ul>
+      </div>
+      <div class="module">
+        <h4>💳 POS / Walk-in Billing</h4>
+        <ul>
+          <li>Touch-friendly POS (cashier interface)</li>
+          <li>Service + barber + product on one bill</li>
+          <li>Cash / KNET / Card · Discount · Invoice print</li>
+        </ul>
+      </div>
+      <div class="module">
+        <h4>💰 Commission Engine <span class="badge">CUSTOM</span></h4>
+        <ul>
+          <li>Service-based %, Barber-based %, Fixed + %</li>
+          <li>Auto-posted to payroll on every billed service</li>
+          <li>Daily / monthly / branch-wise commission reports</li>
+        </ul>
+      </div>
+      <div class="module">
+        <h4>👤 Staff Portal <span class="badge">CUSTOM</span></h4>
+        <ul>
+          <li>Each barber has their own login</li>
+          <li>See services done, earnings, commission, attendance</li>
+          <li>Download payslip · view notifications</li>
+        </ul>
+      </div>
+      <div class="module">
+        <h4>📦 Inventory &amp; Products</h4>
+        <ul>
+          <li>SKU / barcode · branch-wise stock</li>
+          <li>Stock transfer · low-stock alerts</li>
+          <li>Same inventory used by POS &amp; e-commerce</li>
+        </ul>
+      </div>
+      <div class="module">
+        <h4>🛒 E-Commerce Website</h4>
+        <ul>
+          <li>Product catalog, cart, checkout, customer login</li>
+          <li>Home delivery + branch pickup options</li>
+          <li>Order history · loyalty-ready</li>
+        </ul>
+      </div>
+      <div class="module">
+        <h4>💵 Accounts &amp; Finance</h4>
+        <ul>
+          <li>Daily sales · expenses · supplier payments</li>
+          <li>Branch-wise P&amp;L · cash flow · profit summary</li>
+          <li>Commission liability tracking</li>
+        </ul>
+      </div>
+      <div class="module">
+        <h4>📑 Payroll &amp; Settlement</h4>
+        <ul>
+          <li>Salary setup · advance / deduction</li>
+          <li>Auto commission settlement · payslip generation</li>
+        </ul>
+      </div>
+      <div class="module">
+        <h4>📈 Admin Dashboard</h4>
+        <ul>
+          <li>Total revenue · branch-wise sales · top barbers</li>
+          <li>Online vs offline split · inventory status</li>
+          <li>Real-time KPIs across all locations</li>
+        </ul>
+      </div>
+      <div class="module">
+        <h4>💳 Kuwait Payment Gateways <span class="badge">CUSTOM</span></h4>
+        <ul>
+          <li>KNET integration (live)</li>
+          <li>MyFatoorah · Tap Payments</li>
+          <li>UPayments standby</li>
+        </ul>
+      </div>
+      <div class="module">
+        <h4>🌍 Arabic + English (RTL)</h4>
+        <ul>
+          <li>Bilingual UI throughout (admin, POS, store)</li>
+          <li>Arabic invoice / receipt printing</li>
+          <li>Arabic SEO-ready storefront</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= 3. ARCHITECTURE ============= -->
+  <section class="section">
+    <div class="section-num">03 · SYSTEM ARCHITECTURE</div>
+    <h2>One Admin Panel — Three Surfaces</h2>
+    <div class="arch-diagram">
+      <div class="arch-box">CENTRAL ADMIN PANEL · Single System</div>
+      <div class="arch-line">│</div>
+      <div class="arch-row">
+        <div class="arch-mod">ERP / Salon Ops<br><small style="font-weight:400;">POS · Inventory · Accounts</small></div>
+        <div class="arch-mod">E-Commerce<br><small style="font-weight:400;">Online Store · Orders · Customers</small></div>
+        <div class="arch-mod">Staff Portal<br><small style="font-weight:400;">Barber login · Earnings · Attendance</small></div>
+      </div>
+      <div class="arch-line">↓ ↓ ↓</div>
+      <div class="arch-row">
+        <div class="arch-mod custom">Commission Engine</div>
+        <div class="arch-mod custom">Branch Pricing</div>
+        <div class="arch-mod custom">Kuwait Payment Gateways</div>
+      </div>
+    </div>
+    <p style="font-size:13px;color:var(--muted);text-align:center;">
+      ✓ No duplicate data entry &nbsp;·&nbsp; ✓ Real-time sync &nbsp;·&nbsp; ✓ Single source of truth across all branches
+    </p>
+  </section>
+
+  <!-- ============= 4. WHY ODOO + CENTRIX ============= -->
+  <section class="section">
+    <div class="section-num">04 · WHY THIS APPROACH</div>
+    <h2>Why Odoo Community + Custom Modules?</h2>
+    <p>
+      Most local vendors quote a fully custom-coded build (ASP.NET, Laravel, etc). That works — but it means
+      <strong>you depend on one team forever</strong>. We take a smarter route:
+    </p>
+
+    <table class="compare">
+      <thead>
+        <tr><th></th><th>Custom Code Approach</th><th>Centrix Plus / Odoo Approach</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Build time</strong></td>
+          <td class="them">5–6 months from scratch</td>
+          <td class="us">8–10 weeks (80% pre-built)</td>
+        </tr>
+        <tr>
+          <td><strong>Cost</strong></td>
+          <td class="them">6,000 – 9,000 KWD typical</td>
+          <td class="us">3,500 KWD fixed</td>
+        </tr>
+        <tr>
+          <td><strong>Vendor lock-in</strong></td>
+          <td class="them">High — only original team can maintain</td>
+          <td class="us">None — any Odoo dev worldwide can take over</td>
+        </tr>
+        <tr>
+          <td><strong>Future modules</strong></td>
+          <td class="them">Each new feature = full custom dev</td>
+          <td class="us">17,000+ Odoo modules ready to plug in</td>
+        </tr>
+        <tr>
+          <td><strong>License fees</strong></td>
+          <td class="them">None (it's all yours)</td>
+          <td class="us">None — Odoo Community is free, forever</td>
+        </tr>
+        <tr>
+          <td><strong>Mobile app</strong></td>
+          <td class="them">Built separately = extra cost</td>
+          <td class="us">Odoo mobile app works out of the box</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>The result:</strong> you get the same features, faster, cheaper, on a globally-supported platform.
+      You're not buying custom code — you're buying a system that's been battle-tested by 7+ million businesses.
+    </div>
+  </section>
+
+  <!-- ============= 5. WHY CENTRIX ============= -->
+  <section class="section">
+    <div class="section-num">05 · WHY CENTRIX PLUS</div>
+    <h2>What You Get With Us</h2>
+    <div class="why-grid">
+      <div class="why-card">
+        <span class="ico">🇰🇼</span>
+        <strong>Kuwait Expertise</strong>
+        <p>Local team. KNET / MyFatoorah / Tap done many times. Arabic/RTL native.</p>
+      </div>
+      <div class="why-card">
+        <span class="ico">⚡</span>
+        <strong>Fast Delivery</strong>
+        <p>8–10 weeks total. Phase 1 live (POS + commission) in 4 weeks.</p>
+      </div>
+      <div class="why-card">
+        <span class="ico">🔓</span>
+        <strong>No Lock-In</strong>
+        <p>Open-source platform. You own the data, the code, and the cloud.</p>
+      </div>
+      <div class="why-card">
+        <span class="ico">📞</span>
+        <strong>Local Support</strong>
+        <p>Same-day response. Support team based in Kuwait.</p>
+      </div>
+      <div class="why-card">
+        <span class="ico">🎯</span>
+        <strong>Fixed Price</strong>
+        <p>3,500 KWD all-in. No hidden costs, no scope-creep surprises.</p>
+      </div>
+      <div class="why-card">
+        <span class="ico">🚀</span>
+        <strong>Built to Scale</strong>
+        <p>Add branches, mobile app, loyalty, WhatsApp ordering — anytime.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= 6. TIMELINE ============= -->
+  <section class="section">
+    <div class="section-num">06 · DELIVERY TIMELINE</div>
+    <h2>8–10 Week Delivery Plan</h2>
+    <div class="timeline">
+      <div class="phase">
+        <div class="week">Week 1–2 · Discovery &amp; Setup</div>
+        <strong>Foundation</strong>
+        <ul>
+          <li>Branches, services catalog, pricing rules configured</li>
+          <li>Staff data, commission models, user roles set up</li>
+          <li>Cloud server provisioned (Kuwait/UAE region)</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <div class="week">Week 3–4 · Phase 1 GO-LIVE</div>
+        <strong>POS + Commission Engine + Inventory</strong>
+        <ul>
+          <li>Cashiers can start billing immediately</li>
+          <li>Barbers can log in and view earnings</li>
+          <li>Stock tracked across all branches</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <div class="week">Week 5–6 · E-Commerce</div>
+        <strong>Online store + Kuwait payment gateways</strong>
+        <ul>
+          <li>Product catalog with branch-pickup &amp; delivery</li>
+          <li>KNET, MyFatoorah, Tap fully integrated &amp; tested</li>
+          <li>Arabic + English storefront launched</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <div class="week">Week 7–8 · Finance + Reports</div>
+        <strong>Accounts, payroll, commission settlement</strong>
+        <ul>
+          <li>Branch-wise P&amp;L, supplier payments, cash flow</li>
+          <li>Auto-payslip generation with commission liability</li>
+          <li>Admin dashboards with full KPIs</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <div class="week">Week 9–10 · Training &amp; Handover</div>
+        <strong>Final polish</strong>
+        <ul>
+          <li>Staff training (cashiers, barbers, managers)</li>
+          <li>UAT, fixes, performance tuning</li>
+          <li>Final go-live + 30-day hypercare support</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= 7. PRICING ============= -->
+  <section class="section">
+    <div class="section-num">07 · INVESTMENT</div>
+    <h2>Pricing Breakdown</h2>
+    <table class="pricing-table">
+      <thead>
+        <tr><th>Component</th><th style="text-align:right;">Cost (KWD)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Odoo ERP setup &amp; configuration (base modules: POS, Inventory, Website, eCommerce, HR, Accounting)</td><td class="price">800</td></tr>
+        <tr><td><strong>Custom Module:</strong> Salon Commission Engine (3 commission models, auto-posting, reports)</td><td class="price">700</td></tr>
+        <tr><td><strong>Custom Module:</strong> Barber Staff Portal (login, earnings, attendance, payslip)</td><td class="price">450</td></tr>
+        <tr><td><strong>Custom Module:</strong> Branch-wise pricing &amp; service-barber assignment</td><td class="price">300</td></tr>
+        <tr><td>KNET / MyFatoorah / Tap payment gateway integration</td><td class="price">400</td></tr>
+        <tr><td>Arabic / English RTL theming + invoice templates</td><td class="price">250</td></tr>
+        <tr><td>Data migration (services, staff, products, customers)</td><td class="price">200</td></tr>
+        <tr><td>UAT, training (cashiers + barbers + managers), go-live</td><td class="price">300</td></tr>
+        <tr><td>Cloud hosting setup + 1 year domain</td><td class="price">100</td></tr>
+        <tr class="total"><td>TOTAL — One-time</td><td class="price">3,500.000</td></tr>
+      </tbody>
+    </table>
+
+    <div class="price-summary">
+      <div class="label">Total Project Investment</div>
+      <div class="amount">3,500 <small>KWD</small></div>
+      <div class="terms">All-inclusive · Fixed price · No hidden charges</div>
+    </div>
+
+    <h3>Payment Schedule</h3>
+    <table>
+      <thead><tr><th>Milestone</th><th>%</th><th>Amount</th></tr></thead>
+      <tbody>
+        <tr><td>On contract signing (kickoff)</td><td>30%</td><td>1,050 KWD</td></tr>
+        <tr><td>Phase 1 delivery — POS + Commission live</td><td>30%</td><td>1,050 KWD</td></tr>
+        <tr><td>E-Commerce + payment gateways live</td><td>25%</td><td>875 KWD</td></tr>
+        <tr><td>Final go-live + handover</td><td>15%</td><td>525 KWD</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Optional Annual Support &amp; Hosting</h3>
+    <table>
+      <thead><tr><th>Plan</th><th>Includes</th><th>Annual</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Basic</strong></td><td>Hosting, backups, security patches</td><td>600 KWD / yr</td></tr>
+        <tr><td><strong>Standard</strong> (recommended)</td><td>Above + 8 hrs/month support &amp; minor changes</td><td>900 KWD / yr</td></tr>
+        <tr><td><strong>Premium</strong></td><td>Above + 24 hrs/month + priority response</td><td>1,500 KWD / yr</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:12px;color:var(--muted);margin-top:10px;">
+      First 30 days after go-live are <strong>free hypercare support</strong> — no contract required.
+      Annual support starts only after the hypercare period.
+    </p>
+  </section>
+
+  <!-- ============= 8. WHAT'S NEXT ============= -->
+  <section class="section">
+    <div class="section-num">08 · NEXT STEPS</div>
+    <h2>Ready to Move Forward?</h2>
+    <div class="grid-2">
+      <div>
+        <h3>1. Live Demo</h3>
+        <p style="font-size:13px;">
+          We've built a working prototype of the system — clickable POS, dashboards, staff portal.
+          See it live in a 30-minute meeting at your office or online.
+        </p>
+        <h3>2. Discovery Workshop</h3>
+        <p style="font-size:13px;">
+          One free 2-hour session at your branch to map your exact services, commission rules,
+          and branch pricing into the system.
+        </p>
+      </div>
+      <div>
+        <h3>3. Contract &amp; Kickoff</h3>
+        <p style="font-size:13px;">
+          Once aligned, we sign a fixed-price contract with milestones. 30% advance kicks off the project
+          immediately — your Phase 1 (POS + commissions) goes live in 4 weeks.
+        </p>
+        <h3>4. Go-Live &amp; Beyond</h3>
+        <p style="font-size:13px;">
+          After go-live, you choose an annual support plan or work with us on demand.
+          You always own the system, the data, and the code.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= CTA ============= -->
+  <section class="cta">
+    <h2 style="font-size:26px;">Let's Build This Together.</h2>
+    <p>One platform. Every branch. Total visibility.<br>Same vision as the brief — delivered faster, cheaper, and future-proof.</p>
+    <div class="signature">
+      <div><strong>Phone</strong>+965 XXXX XXXX</div>
+      <div><strong>Email</strong>burhan@centrixplus.com</div>
+      <div><strong>Web</strong>centrixplus.com</div>
+    </div>
+  </section>
+
+  <div class="footer">
+    <div>
+      <strong>Centrix Plus IT Solutions</strong> · ERP, Web, Cloud, &amp; Custom Software<br>
+      Kuwait City, State of Kuwait
+    </div>
+    <div style="text-align:right;">
+      Proposal CXP-2026-0426-AD · 26 April 2026<br>
+      © 2026 Centrix Plus. All rights reserved.
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

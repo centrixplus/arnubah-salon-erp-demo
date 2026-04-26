@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventory — Arnubah & Dabdoob ERP</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-brand"><span class="logo-mark">A&amp;D</span><span>Arnubah &amp; Dabdoob</span></div>
+  <div class="topbar-apps">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="pos.html">POS</a>
+    <a href="branches.html">Branches</a>
+    <a href="staff.html">Staff</a>
+    <a href="inventory.html" class="active">Inventory</a>
+    <a href="ecommerce.html">E-Commerce</a>
+    <a href="accounts.html">Accounts</a>
+  </div>
+  <div class="topbar-right"><span class="badge">All Branches</span><span>EN | عربي</span><div class="user-chip"><span class="avatar">AM</span><span>Admin</span></div></div>
+</div>
+
+<div class="app-shell">
+  <nav class="sidebar">
+    <div class="sidebar-section">Operations</div>
+    <a href="dashboard.html"><span class="ico">📊</span> Dashboard</a>
+    <a href="pos.html"><span class="ico">💳</span> POS / Billing</a>
+    <a href="appointments.html"><span class="ico">📅</span> Appointments</a>
+    <a href="branches.html"><span class="ico">🏬</span> Branches</a>
+    <div class="sidebar-section">People</div>
+    <a href="staff.html"><span class="ico">✂️</span> Staff &amp; Barbers</a>
+    <a href="commission.html"><span class="ico">💰</span> Commissions</a>
+    <a href="payroll.html"><span class="ico">📑</span> Payroll</a>
+    <a href="customers.html"><span class="ico">👥</span> Customers</a>
+    <div class="sidebar-section">Catalog</div>
+    <a href="services.html"><span class="ico">🧴</span> Services</a>
+    <a href="inventory.html" class="active"><span class="ico">📦</span> Inventory</a>
+    <a href="ecommerce.html"><span class="ico">🛒</span> E-Commerce</a>
+    <div class="sidebar-section">Finance</div>
+    <a href="accounts.html"><span class="ico">💵</span> Accounts</a>
+    <a href="reports.html"><span class="ico">📈</span> Reports</a>
+  </nav>
+
+  <main class="main">
+
+    <div class="action-bar">
+      <div class="breadcrumb"><a href="dashboard.html">Catalog</a> <span class="sep">/</span> <strong>Inventory</strong></div>
+      <div class="spacer"></div>
+      <input class="field" placeholder="Search SKU / barcode..." style="width:240px;">
+      <select class="field" style="width:auto;"><option>All Categories</option><option>Hair Care</option><option>Beard Care</option><option>Tools</option></select>
+      <button class="btn">📤 Stock Transfer</button>
+      <button class="btn">📥 Receive Stock</button>
+      <button class="btn btn-primary">+ Add Product</button>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">Total SKUs</div><div class="kpi-value">142</div><div class="kpi-trend">12 categories</div></div>
+      <div class="kpi"><div class="kpi-label">Stock Value</div><div class="kpi-value">8,420 <small style="font-size:13px;">KWD</small></div><div class="kpi-trend">across all branches</div></div>
+      <div class="kpi"><div class="kpi-label">Low Stock</div><div class="kpi-value">7</div><div class="kpi-trend down">items need reorder</div></div>
+      <div class="kpi"><div class="kpi-label">Out of Stock</div><div class="kpi-value">2</div><div class="kpi-trend down">critical</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Inventory by SKU <small>Branch-wise stock + shared with e-commerce</small></div>
+      <table class="list">
+        <thead>
+          <tr><th>SKU</th><th>Product</th><th>Category</th><th>Cost</th><th>Sale Price</th><th>Salmiya</th><th>Hawalli</th><th>Jahra</th><th>Avenues</th><th>Total</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>BO-050</strong></td><td>Beard Oil 50ml</td><td>Beard Care</td>
+            <td>2.000</td><td>4.500</td>
+            <td>14</td><td><span class="tag tag-yellow">7</span></td><td>22</td><td>18</td>
+            <td><strong>61</strong></td>
+            <td><span class="tag tag-yellow">Reorder</span></td>
+          </tr>
+          <tr>
+            <td><strong>HG-100</strong></td><td>Hair Gel 100ml</td><td>Hair Styling</td>
+            <td>1.500</td><td>3.000</td>
+            <td>22</td><td>18</td><td><span class="tag tag-red">3</span></td><td>14</td>
+            <td><strong>57</strong></td>
+            <td><span class="tag tag-red">Critical</span></td>
+          </tr>
+          <tr>
+            <td><strong>SH-250</strong></td><td>Argan Shampoo 250ml</td><td>Hair Care</td>
+            <td>2.800</td><td>6.000</td>
+            <td>30</td><td>24</td><td>16</td><td><span class="tag tag-yellow">11</span></td>
+            <td><strong>81</strong></td>
+            <td><span class="tag tag-yellow">Reorder</span></td>
+          </tr>
+          <tr>
+            <td><strong>AS-100</strong></td><td>After Shave Cologne 100ml</td><td>Beard Care</td>
+            <td>2.500</td><td>5.500</td>
+            <td>18</td><td>15</td><td>12</td><td>22</td>
+            <td><strong>67</strong></td>
+            <td><span class="tag tag-green">OK</span></td>
+          </tr>
+          <tr>
+            <td><strong>CW-50</strong></td><td>Cera Wax 50g</td><td>Hair Styling</td>
+            <td>2.200</td><td>4.500</td>
+            <td>26</td><td>19</td><td>15</td><td>20</td>
+            <td><strong>80</strong></td>
+            <td><span class="tag tag-green">OK</span></td>
+          </tr>
+          <tr>
+            <td><strong>RZ-DBL</strong></td><td>Razor Blades (Pack of 10)</td><td>Tools</td>
+            <td>0.800</td><td>2.000</td>
+            <td>2</td><td><span class="tag tag-red">1</span></td><td>2</td><td>1</td>
+            <td><strong>6</strong></td>
+            <td><span class="tag tag-red">Critical</span></td>
+          </tr>
+          <tr>
+            <td><strong>CB-PRO</strong></td><td>Pro Comb Set</td><td>Tools</td>
+            <td>1.000</td><td>2.500</td>
+            <td>12</td><td>10</td><td>8</td><td>14</td>
+            <td><strong>44</strong></td>
+            <td><span class="tag tag-green">OK</span></td>
+          </tr>
+          <tr>
+            <td><strong>HD-1800</strong></td><td>Pro Hair Dryer 1800W</td><td>Tools</td>
+            <td>14.000</td><td>28.000</td>
+            <td>4</td><td>3</td><td>2</td><td>4</td>
+            <td><strong>13</strong></td>
+            <td><span class="tag tag-green">OK</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Recent Stock Movements</div>
+        <table class="list">
+          <thead><tr><th>Date</th><th>Type</th><th>Item</th><th>From → To</th><th>Qty</th></tr></thead>
+          <tbody>
+            <tr><td>26 Apr</td><td><span class="tag tag-blue">Transfer</span></td><td>Beard Oil 50ml</td><td>Salmiya → Jahra</td><td>12</td></tr>
+            <tr><td>25 Apr</td><td><span class="tag tag-green">Receive</span></td><td>Hair Gel 100ml</td><td>Supplier → Salmiya</td><td>50</td></tr>
+            <tr><td>25 Apr</td><td><span class="tag tag-purple">Sale</span></td><td>Argan Shampoo</td><td>Avenues</td><td>3</td></tr>
+            <tr><td>24 Apr</td><td><span class="tag tag-purple">Online Sale</span></td><td>Combo (3 items)</td><td>Web → Hawalli</td><td>1</td></tr>
+            <tr><td>24 Apr</td><td><span class="tag tag-blue">Transfer</span></td><td>Razor Blades</td><td>Avenues → Jahra</td><td>5</td></tr>
+            <tr><td>23 Apr</td><td><span class="tag tag-yellow">Adjustment</span></td><td>Cera Wax</td><td>Salmiya · Damage</td><td>-2</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Suppliers</div>
+        <table class="list">
+          <thead><tr><th>Supplier</th><th>Items</th><th>Outstanding</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><strong>Al-Mansour Beauty</strong></td><td>42</td><td>1,240.000 KWD</td><td class="right"><button class="btn btn-sm">Pay</button></td></tr>
+            <tr><td><strong>Gulf Cosmetics Trading</strong></td><td>28</td><td>820.000 KWD</td><td class="right"><button class="btn btn-sm">Pay</button></td></tr>
+            <tr><td><strong>BarberPro Supply</strong></td><td>17</td><td>—</td><td class="right"><button class="btn btn-sm">Order</button></td></tr>
+            <tr><td><strong>Royal Hair Imports</strong></td><td>22</td><td>2,100.000 KWD</td><td class="right"><button class="btn btn-sm btn-primary">Pay</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+</div>
+</body>
+</html>

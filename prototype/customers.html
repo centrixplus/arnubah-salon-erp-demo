@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customers — Arnubah & Dabdoob ERP</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-brand"><span class="logo-mark">A&amp;D</span><span>Arnubah &amp; Dabdoob</span></div>
+  <div class="topbar-apps">
+    <a href="dashboard.html">Dashboard</a><a href="pos.html">POS</a><a href="branches.html">Branches</a>
+    <a href="staff.html">Staff</a><a href="inventory.html">Inventory</a>
+    <a href="ecommerce.html">E-Commerce</a><a href="accounts.html">Accounts</a>
+  </div>
+  <div class="topbar-right"><span class="badge">All Branches</span><span>EN | عربي</span><div class="user-chip"><span class="avatar">AM</span><span>Admin</span></div></div>
+</div>
+
+<div class="app-shell">
+  <nav class="sidebar">
+    <div class="sidebar-section">Operations</div>
+    <a href="dashboard.html"><span class="ico">📊</span> Dashboard</a>
+    <a href="pos.html"><span class="ico">💳</span> POS / Billing</a>
+    <a href="appointments.html"><span class="ico">📅</span> Appointments</a>
+    <a href="branches.html"><span class="ico">🏬</span> Branches</a>
+    <div class="sidebar-section">People</div>
+    <a href="staff.html"><span class="ico">✂️</span> Staff &amp; Barbers</a>
+    <a href="commission.html"><span class="ico">💰</span> Commissions</a>
+    <a href="payroll.html"><span class="ico">📑</span> Payroll</a>
+    <a href="customers.html" class="active"><span class="ico">👥</span> Customers</a>
+    <div class="sidebar-section">Catalog</div>
+    <a href="services.html"><span class="ico">🧴</span> Services</a>
+    <a href="inventory.html"><span class="ico">📦</span> Inventory</a>
+    <a href="ecommerce.html"><span class="ico">🛒</span> E-Commerce</a>
+    <div class="sidebar-section">Finance</div>
+    <a href="accounts.html"><span class="ico">💵</span> Accounts</a>
+    <a href="reports.html"><span class="ico">📈</span> Reports</a>
+  </nav>
+
+  <main class="main">
+    <div class="action-bar">
+      <div class="breadcrumb"><a href="dashboard.html">People</a> <span class="sep">/</span> <strong>Customers</strong></div>
+      <div class="spacer"></div>
+      <input class="field" placeholder="Search by name / phone..." style="width:260px;">
+      <select class="field" style="width:auto;"><option>All customers</option><option>VIP</option><option>Regular</option><option>New</option></select>
+      <button class="btn">Export</button>
+      <button class="btn btn-primary">+ New Customer</button>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">Total Customers</div><div class="kpi-value">1,847</div><div class="kpi-trend">▲ 32 new this month</div></div>
+      <div class="kpi"><div class="kpi-label">Active (last 30 days)</div><div class="kpi-value">428</div><div class="kpi-trend">23% of total</div></div>
+      <div class="kpi"><div class="kpi-label">Avg. Visits / Month</div><div class="kpi-value">2.4</div><div class="kpi-trend">per active customer</div></div>
+      <div class="kpi"><div class="kpi-label">Avg. Spend / Visit</div><div class="kpi-value">13.500 <small style="font-size:12px;">KWD</small></div><div class="kpi-trend">▲ 8% MoM</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Customer Directory</div>
+      <table class="list">
+        <thead>
+          <tr><th></th><th>Name</th><th>Phone</th><th>Total Visits</th><th>Last Visit</th><th>Total Spend</th><th>Fav Service</th><th>Pref Branch</th><th>Type</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="avatar" style="background:#d4a017;color:#fff;font-size:10px;">★</span></td>
+            <td><strong>Faisal Al-Sabah</strong></td><td>+965 6XXX 1234</td>
+            <td>48</td><td>Today</td><td><strong>842.000</strong></td>
+            <td>Royal Shave</td><td>Salmiya</td>
+            <td><span class="tag tag-yellow">VIP</span></td>
+          </tr>
+          <tr>
+            <td><span class="avatar" style="background:var(--primary);color:#fff;font-size:10px;">MA</span></td>
+            <td><strong>Mohamed Al-Ansari</strong></td><td>+965 6XXX 5678</td>
+            <td>24</td><td>22 Apr</td><td><strong>384.000</strong></td>
+            <td>Combo Pkg</td><td>Avenues</td>
+            <td><span class="tag tag-blue">Regular</span></td>
+          </tr>
+          <tr>
+            <td><span class="avatar" style="background:var(--accent);color:#fff;font-size:10px;">KM</span></td>
+            <td><strong>Khalid Al-Mutairi</strong></td><td>+965 6XXX 9012</td>
+            <td>18</td><td>24 Apr</td><td><strong>271.500</strong></td>
+            <td>Haircut + Beard</td><td>Hawalli</td>
+            <td><span class="tag tag-blue">Regular</span></td>
+          </tr>
+          <tr>
+            <td><span class="avatar" style="background:#00A09D;color:#fff;font-size:10px;">BA</span></td>
+            <td><strong>Bader Al-Hajri</strong></td><td>+965 6XXX 3456</td>
+            <td>31</td><td>26 Apr</td><td><strong>510.000</strong></td>
+            <td>Hair Color</td><td>Salmiya</td>
+            <td><span class="tag tag-yellow">VIP</span></td>
+          </tr>
+          <tr>
+            <td><span class="avatar" style="background:#875a7b;color:#fff;font-size:10px;">SA</span></td>
+            <td><strong>Sami Al-Rashidi</strong></td><td>+965 6XXX 7890</td>
+            <td>6</td><td>20 Apr</td><td><strong>82.500</strong></td>
+            <td>Haircut</td><td>Jahra</td>
+            <td><span class="tag tag-green">New</span></td>
+          </tr>
+          <tr>
+            <td><span class="avatar" style="background:#6b7280;color:#fff;font-size:10px;">NA</span></td>
+            <td><strong>Nasser Al-Bloushi</strong></td><td>+965 6XXX 2345</td>
+            <td>12</td><td>18 Apr</td><td><strong>167.000</strong></td>
+            <td>Kids Cut</td><td>Avenues</td>
+            <td><span class="tag tag-blue">Regular</span></td>
+          </tr>
+          <tr>
+            <td><span class="avatar" style="background:var(--primary);color:#fff;font-size:10px;">TQ</span></td>
+            <td><strong>Tariq Al-Qassemi</strong></td><td>+965 6XXX 6789</td>
+            <td>22</td><td>25 Apr</td><td><strong>318.000</strong></td>
+            <td>Combo Pkg</td><td>Salmiya</td>
+            <td><span class="tag tag-blue">Regular</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+</div>
+</body>
+</html>

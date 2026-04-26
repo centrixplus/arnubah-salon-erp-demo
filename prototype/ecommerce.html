@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-Commerce — Arnubah & Dabdoob ERP</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-brand"><span class="logo-mark">A&amp;D</span><span>Arnubah &amp; Dabdoob</span></div>
+  <div class="topbar-apps">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="pos.html">POS</a>
+    <a href="branches.html">Branches</a>
+    <a href="staff.html">Staff</a>
+    <a href="inventory.html">Inventory</a>
+    <a href="ecommerce.html" class="active">E-Commerce</a>
+    <a href="accounts.html">Accounts</a>
+  </div>
+  <div class="topbar-right"><span class="badge">Online Store</span><span>EN | عربي</span><div class="user-chip"><span class="avatar">AM</span><span>Admin</span></div></div>
+</div>
+
+<div class="app-shell">
+  <nav class="sidebar">
+    <div class="sidebar-section">Operations</div>
+    <a href="dashboard.html"><span class="ico">📊</span> Dashboard</a>
+    <a href="pos.html"><span class="ico">💳</span> POS / Billing</a>
+    <a href="appointments.html"><span class="ico">📅</span> Appointments</a>
+    <a href="branches.html"><span class="ico">🏬</span> Branches</a>
+    <div class="sidebar-section">People</div>
+    <a href="staff.html"><span class="ico">✂️</span> Staff &amp; Barbers</a>
+    <a href="commission.html"><span class="ico">💰</span> Commissions</a>
+    <a href="payroll.html"><span class="ico">📑</span> Payroll</a>
+    <a href="customers.html"><span class="ico">👥</span> Customers</a>
+    <div class="sidebar-section">Catalog</div>
+    <a href="services.html"><span class="ico">🧴</span> Services</a>
+    <a href="inventory.html"><span class="ico">📦</span> Inventory</a>
+    <a href="ecommerce.html" class="active"><span class="ico">🛒</span> E-Commerce</a>
+    <div class="sidebar-section">Finance</div>
+    <a href="accounts.html"><span class="ico">💵</span> Accounts</a>
+    <a href="reports.html"><span class="ico">📈</span> Reports</a>
+  </nav>
+
+  <main class="main">
+
+    <div class="action-bar">
+      <div class="breadcrumb"><a href="dashboard.html">Catalog</a> <span class="sep">/</span> <strong>E-Commerce</strong> <span class="sep">/</span> Orders</div>
+      <div class="spacer"></div>
+      <a href="https://arnubah.com" target="_blank" class="btn">🌐 View Live Store</a>
+      <button class="btn">Payment Settings</button>
+      <button class="btn btn-primary">+ Promo Code</button>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">Today's Online Sales</div><div class="kpi-value">187 <small style="font-size:13px;">KWD</small></div><div class="kpi-trend">14 orders</div></div>
+      <div class="kpi"><div class="kpi-label">Pending Dispatch</div><div class="kpi-value">3</div><div class="kpi-trend down">oldest: 2h ago</div></div>
+      <div class="kpi"><div class="kpi-label">Active Customers</div><div class="kpi-value">428</div><div class="kpi-trend">▲ 32 this month</div></div>
+      <div class="kpi"><div class="kpi-label">Avg. Order Value</div><div class="kpi-value">13.300 <small style="font-size:13px;">KWD</small></div><div class="kpi-trend">▲ 8% MoM</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Recent Online Orders <small>Auto-synced with ERP inventory</small></div>
+      <table class="list">
+        <thead>
+          <tr><th>Order #</th><th>Customer</th><th>Items</th><th>Total</th><th>Payment</th><th>Delivery</th><th>Branch</th><th>Status</th><th></th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>ORD-302</strong></td>
+            <td>Fatima Al-Sabah <small class="muted">· +965 6XXX</small></td>
+            <td>3 items</td><td>14.000 KWD</td>
+            <td><span class="tag tag-green">KNET ✓</span></td>
+            <td>Home (Salmiya)</td>
+            <td>Salmiya</td>
+            <td><span class="tag tag-yellow">Packing</span></td>
+            <td class="right"><button class="btn btn-sm">View</button></td>
+          </tr>
+          <tr>
+            <td><strong>ORD-301</strong></td>
+            <td>Ahmed Bouresli</td>
+            <td>2 items</td><td>9.500 KWD</td>
+            <td><span class="tag tag-green">MyFatoorah ✓</span></td>
+            <td>Branch pickup</td>
+            <td>Avenues</td>
+            <td><span class="tag tag-blue">Ready</span></td>
+            <td class="right"><button class="btn btn-sm">View</button></td>
+          </tr>
+          <tr>
+            <td><strong>ORD-300</strong></td>
+            <td>Reem Al-Mutairi</td>
+            <td>5 items</td><td>32.500 KWD</td>
+            <td><span class="tag tag-green">Tap ✓</span></td>
+            <td>Home (Hawalli)</td>
+            <td>Hawalli</td>
+            <td><span class="tag tag-green">Delivered</span></td>
+            <td class="right"><button class="btn btn-sm">View</button></td>
+          </tr>
+          <tr>
+            <td><strong>ORD-299</strong></td>
+            <td>Mishari Al-Otaibi</td>
+            <td>1 item</td><td>4.500 KWD</td>
+            <td><span class="tag tag-green">KNET ✓</span></td>
+            <td>Home (Jahra)</td>
+            <td>Jahra</td>
+            <td><span class="tag tag-yellow">Out for Delivery</span></td>
+            <td class="right"><button class="btn btn-sm">View</button></td>
+          </tr>
+          <tr>
+            <td><strong>ORD-298</strong></td>
+            <td>Nora Al-Roumi</td>
+            <td>4 items</td><td>22.000 KWD</td>
+            <td><span class="tag tag-yellow">Pending</span></td>
+            <td>Home (Salmiya)</td>
+            <td>Salmiya</td>
+            <td><span class="tag tag-red">Payment Failed</span></td>
+            <td class="right"><button class="btn btn-sm">Retry</button></td>
+          </tr>
+          <tr>
+            <td><strong>ORD-297</strong></td>
+            <td>Bader Al-Hajri</td>
+            <td>2 items</td><td>8.500 KWD</td>
+            <td><span class="tag tag-green">KNET ✓</span></td>
+            <td>Branch pickup</td>
+            <td>Salmiya</td>
+            <td><span class="tag tag-green">Delivered</span></td>
+            <td class="right"><button class="btn btn-sm">View</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-title">Payment Gateways</div>
+        <div style="display:grid;gap:10px;">
+          <div class="flex-between" style="padding:10px;border:1px solid var(--border);border-radius:6px;">
+            <div><strong>KNET</strong><br><small class="muted">Local debit cards</small></div>
+            <span class="tag tag-green">● Live</span>
+          </div>
+          <div class="flex-between" style="padding:10px;border:1px solid var(--border);border-radius:6px;">
+            <div><strong>MyFatoorah</strong><br><small class="muted">Multi-method aggregator</small></div>
+            <span class="tag tag-green">● Live</span>
+          </div>
+          <div class="flex-between" style="padding:10px;border:1px solid var(--border);border-radius:6px;">
+            <div><strong>Tap Payments</strong><br><small class="muted">Cards / Apple Pay</small></div>
+            <span class="tag tag-green">● Live</span>
+          </div>
+          <div class="flex-between" style="padding:10px;border:1px solid var(--border);border-radius:6px;opacity:0.7;">
+            <div><strong>UPayments</strong><br><small class="muted">Backup processor</small></div>
+            <span class="tag tag-yellow">● Standby</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Delivery Zones</div>
+        <table class="list" style="border:none;">
+          <tbody>
+            <tr><td>Salmiya / Hawalli</td><td class="right"><strong>1.500</strong> KWD</td></tr>
+            <tr><td>Kuwait City</td><td class="right"><strong>2.000</strong> KWD</td></tr>
+            <tr><td>Jahra</td><td class="right"><strong>2.500</strong> KWD</td></tr>
+            <tr><td>Fahaheel / Ahmadi</td><td class="right"><strong>3.000</strong> KWD</td></tr>
+            <tr><td>Branch Pickup</td><td class="right"><strong>FREE</strong></td></tr>
+            <tr><td>Above 25 KWD</td><td class="right"><span class="tag tag-green">FREE</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Top Selling Online</div>
+        <div style="display:grid;gap:10px;">
+          <div>
+            <div class="flex-between mb-8"><strong>Argan Shampoo 250ml</strong><span>42 sold</span></div>
+            <div class="bar"><div class="bar-fill" style="width:90%;"></div></div>
+          </div>
+          <div>
+            <div class="flex-between mb-8"><strong>Beard Oil 50ml</strong><span>38 sold</span></div>
+            <div class="bar"><div class="bar-fill" style="width:80%;"></div></div>
+          </div>
+          <div>
+            <div class="flex-between mb-8"><strong>After Shave Cologne</strong><span>27 sold</span></div>
+            <div class="bar"><div class="bar-fill" style="width:62%;"></div></div>
+          </div>
+          <div>
+            <div class="flex-between mb-8"><strong>Hair Gel 100ml</strong><span>22 sold</span></div>
+            <div class="bar"><div class="bar-fill" style="width:50%;"></div></div>
+          </div>
+          <div>
+            <div class="flex-between mb-8"><strong>Pro Hair Dryer</strong><span>14 sold</span></div>
+            <div class="bar"><div class="bar-fill" style="width:33%;"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+</body>
+</html>

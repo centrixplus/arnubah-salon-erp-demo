@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reports — Arnubah & Dabdoob ERP</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .report-card { background:#fff; border:1px solid var(--border); border-radius:6px; padding:16px; cursor:pointer; transition:all 0.15s; }
+  .report-card:hover { border-color:var(--primary); box-shadow:0 4px 12px rgba(113,75,103,0.1); transform:translateY(-1px); }
+  .report-card .ico { font-size:26px; margin-bottom:8px; }
+  .report-card h4 { font-size:13px; font-weight:700; color:var(--primary); margin-bottom:4px; }
+  .report-card p { font-size:11px; color:var(--text-light); margin:0; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-brand"><span class="logo-mark">A&amp;D</span><span>Arnubah &amp; Dabdoob</span></div>
+  <div class="topbar-apps">
+    <a href="dashboard.html">Dashboard</a><a href="pos.html">POS</a><a href="branches.html">Branches</a>
+    <a href="staff.html">Staff</a><a href="inventory.html">Inventory</a>
+    <a href="ecommerce.html">E-Commerce</a><a href="accounts.html">Accounts</a>
+  </div>
+  <div class="topbar-right"><span class="badge">All Branches</span><span>EN | عربي</span><div class="user-chip"><span class="avatar">AM</span><span>Admin</span></div></div>
+</div>
+
+<div class="app-shell">
+  <nav class="sidebar">
+    <div class="sidebar-section">Operations</div>
+    <a href="dashboard.html"><span class="ico">📊</span> Dashboard</a>
+    <a href="pos.html"><span class="ico">💳</span> POS / Billing</a>
+    <a href="appointments.html"><span class="ico">📅</span> Appointments</a>
+    <a href="branches.html"><span class="ico">🏬</span> Branches</a>
+    <div class="sidebar-section">People</div>
+    <a href="staff.html"><span class="ico">✂️</span> Staff &amp; Barbers</a>
+    <a href="commission.html"><span class="ico">💰</span> Commissions</a>
+    <a href="payroll.html"><span class="ico">📑</span> Payroll</a>
+    <a href="customers.html"><span class="ico">👥</span> Customers</a>
+    <div class="sidebar-section">Catalog</div>
+    <a href="services.html"><span class="ico">🧴</span> Services</a>
+    <a href="inventory.html"><span class="ico">📦</span> Inventory</a>
+    <a href="ecommerce.html"><span class="ico">🛒</span> E-Commerce</a>
+    <div class="sidebar-section">Finance</div>
+    <a href="accounts.html"><span class="ico">💵</span> Accounts</a>
+    <a href="reports.html" class="active"><span class="ico">📈</span> Reports</a>
+  </nav>
+
+  <main class="main">
+    <div class="action-bar">
+      <div class="breadcrumb"><a href="dashboard.html">Finance</a> <span class="sep">/</span> <strong>Reports</strong></div>
+      <div class="spacer"></div>
+      <select class="field" style="width:auto;"><option>April 2026</option><option>March 2026</option><option>Q1 2026</option></select>
+      <button class="btn">📥 Export All</button>
+    </div>
+
+    <div style="margin-bottom:16px;">
+      <div class="card-title" style="margin-bottom:12px;">📊 Financial Reports</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;">
+        <div class="report-card"><div class="ico">💵</div><h4>Revenue Report</h4><p>Daily / weekly / monthly. Branch-wise breakdown.</p></div>
+        <div class="report-card"><div class="ico">📉</div><h4>Expense Report</h4><p>Categorized expenses. Supplier payments included.</p></div>
+        <div class="report-card"><div class="ico">📈</div><h4>Profit Summary</h4><p>Net profit after all costs, per branch and overall.</p></div>
+        <div class="report-card"><div class="ico">🏬</div><h4>Branch Profitability</h4><p>Compare margins and performance across all locations.</p></div>
+        <div class="report-card"><div class="ico">💸</div><h4>Cash Flow</h4><p>Inflows, outflows, and closing balance by date.</p></div>
+        <div class="report-card"><div class="ico">💳</div><h4>Payment Mode</h4><p>Cash vs KNET vs card vs online split.</p></div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:16px;">
+      <div class="card-title" style="margin-bottom:12px;">✂️ Salon Operations Reports</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;">
+        <div class="report-card"><div class="ico">🏆</div><h4>Top Services</h4><p>Most billed services by revenue and volume.</p></div>
+        <div class="report-card"><div class="ico">🕐</div><h4>Peak Hours</h4><p>Hourly traffic across branches to optimize staffing.</p></div>
+        <div class="report-card"><div class="ico">👦</div><h4>Customer Analytics</h4><p>New vs returning, avg spend, visit frequency.</p></div>
+        <div class="report-card"><div class="ico">📦</div><h4>Inventory Consumption</h4><p>Product usage per service, branch-wise usage rates.</p></div>
+        <div class="report-card"><div class="ico">🛒</div><h4>Online vs Offline Sales</h4><p>Channel comparison: POS sales vs e-commerce orders.</p></div>
+        <div class="report-card"><div class="ico">🎯</div><h4>Service Margins</h4><p>Revenue less product cost and commission per service.</p></div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:16px;">
+      <div class="card-title" style="margin-bottom:12px;">💰 Commission & Payroll Reports</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;">
+        <div class="report-card"><div class="ico">📅</div><h4>Daily Commission</h4><p>Per barber, per service, real-time.</p></div>
+        <div class="report-card"><div class="ico">🗓️</div><h4>Monthly Commission</h4><p>Full month totals ready for payslip generation.</p></div>
+        <div class="report-card"><div class="ico">✔️</div><h4>Paid vs Pending</h4><p>Commission settlement status across all staff.</p></div>
+        <div class="report-card"><div class="ico">📑</div><h4>Payslip Summary</h4><p>Net payable after advance deductions.</p></div>
+        <div class="report-card"><div class="ico">⚠️</div><h4>Commission Liability</h4><p>Total owed to barbers at any point in time.</p></div>
+        <div class="report-card"><div class="ico">🏅</div><h4>Barber Performance</h4><p>Ranking by services done, revenue generated.</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Quick Snapshot — Top Metrics Today</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;">
+        <div style="text-align:center;padding:16px;background:var(--bg);border-radius:6px;">
+          <div style="font-size:32px;font-weight:800;color:var(--primary);">847.5</div>
+          <div class="muted">Revenue Today (KWD)</div>
+        </div>
+        <div style="text-align:center;padding:16px;background:var(--bg);border-radius:6px;">
+          <div style="font-size:32px;font-weight:800;color:var(--primary);">63</div>
+          <div class="muted">Services Performed</div>
+        </div>
+        <div style="text-align:center;padding:16px;background:var(--bg);border-radius:6px;">
+          <div style="font-size:32px;font-weight:800;color:var(--primary);">14</div>
+          <div class="muted">Online Orders</div>
+        </div>
+        <div style="text-align:center;padding:16px;background:var(--bg);border-radius:6px;">
+          <div style="font-size:32px;font-weight:800;color:var(--primary);">13.5</div>
+          <div class="muted">Avg. Bill (KWD)</div>
+        </div>
+        <div style="text-align:center;padding:16px;background:var(--bg);border-radius:6px;">
+          <div style="font-size:32px;font-weight:800;color:var(--primary);">312</div>
+          <div class="muted">Commission Pending</div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+</body>
+</html>

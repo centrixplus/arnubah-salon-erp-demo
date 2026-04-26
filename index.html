@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arnubah & Dabdoob — Centrix Plus Pitch</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(135deg, #0f2341 0%, #1a3d6e 50%, #2a5a9e 100%);
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .wrap { max-width: 920px; width: 100%; }
+  .head { text-align: center; margin-bottom: 40px; }
+  .logo {
+    display: inline-flex; align-items: center; gap: 14px; margin-bottom: 24px;
+  }
+  .logo-mark {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, #d4a017, #f0c14b);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 22px; color: #1a3d6e;
+    box-shadow: 0 4px 14px rgba(212,160,23,0.4);
+  }
+  .logo-text { font-size: 24px; font-weight: 800; letter-spacing: -0.5px; }
+  .logo-text .plus { color: #d4a017; }
+  h1 { font-size: 42px; font-weight: 800; letter-spacing: -1px; margin-bottom: 12px; }
+  h1 .accent { color: #d4a017; }
+  .sub { font-size: 16px; opacity: 0.85; max-width: 600px; margin: 0 auto; }
+
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 720px) { .cards { grid-template-columns: 1fr; } h1 { font-size: 32px; } }
+  .card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.18);
+    backdrop-filter: blur(8px);
+    border-radius: 14px;
+    padding: 30px;
+    text-decoration: none;
+    color: #fff;
+    transition: all 0.2s;
+    cursor: pointer;
+    display: block;
+  }
+  .card:hover {
+    background: rgba(255,255,255,0.14);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(0,0,0,0.25);
+  }
+  .card .ico { font-size: 40px; margin-bottom: 16px; }
+  .card h3 { font-size: 22px; margin-bottom: 8px; font-weight: 700; }
+  .card p { font-size: 14px; opacity: 0.85; line-height: 1.55; margin-bottom: 16px; }
+  .card .tag { display: inline-block; padding: 4px 12px; background: #d4a017; color: #1a3d6e; border-radius: 16px; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; }
+  .card .arrow { float: right; font-size: 22px; opacity: 0.6; }
+
+  .foot { text-align: center; margin-top: 40px; opacity: 0.6; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="head">
+    <div class="logo">
+      <div class="logo-mark">C</div>
+      <div class="logo-text">Centrix<span class="plus">Plus</span></div>
+    </div>
+    <h1>Arnubah &amp; Dabdoob<br><span class="accent">Salon ERP Pitch</span></h1>
+    <p class="sub">Two ways to explore the proposal — view the financial document, or launch the live prototype.</p>
+  </div>
+
+  <div class="cards">
+    <a class="card" href="proposal.html">
+      <div class="ico">📄</div>
+      <span class="tag">FINANCIAL PROPOSAL</span>
+      <h3 style="margin-top:14px;">View Proposal Document <span class="arrow">→</span></h3>
+      <p>Full scope, architecture, comparison vs custom-code approach, pricing breakdown (3,500 KWD), payment schedule, and 8–10 week delivery timeline. Print-ready.</p>
+    </a>
+
+    <a class="card" href="prototype/index.html">
+      <div class="ico">🖥️</div>
+      <span class="tag">LIVE PROTOTYPE</span>
+      <h3 style="margin-top:14px;">Launch Demo System <span class="arrow">→</span></h3>
+      <p>Clickable Odoo-style ERP — login screen, dashboard, working POS with live commission calculation, branches, staff &amp; commission, inventory, e-commerce, barber portal.</p>
+    </a>
+  </div>
+
+  <div class="foot">
+    Open <strong>proposal.html</strong> for the document · Open <strong>prototype/index.html</strong> for the demo<br>
+    Both work fully offline · No internet required
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard — Arnubah & Dabdoob ERP</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Top bar -->
+<div class="topbar">
+  <div class="topbar-brand">
+    <span class="logo-mark">A&amp;D</span>
+    <span>Arnubah &amp; Dabdoob</span>
+  </div>
+  <div class="topbar-apps">
+    <a href="dashboard.html" class="active">Dashboard</a>
+    <a href="pos.html">POS</a>
+    <a href="branches.html">Branches</a>
+    <a href="staff.html">Staff</a>
+    <a href="inventory.html">Inventory</a>
+    <a href="ecommerce.html">E-Commerce</a>
+    <a href="accounts.html">Accounts</a>
+  </div>
+  <div class="topbar-right">
+    <span class="badge">All Branches</span>
+    <span>EN | عربي</span>
+    <div class="user-chip">
+      <span class="avatar">AM</span>
+      <span>Admin</span>
+    </div>
+  </div>
+</div>
+
+<div class="app-shell">
+
+  <!-- Sidebar -->
+  <nav class="sidebar">
+    <div class="sidebar-section">Operations</div>
+    <a href="dashboard.html" class="active"><span class="ico">📊</span> Dashboard</a>
+    <a href="pos.html"><span class="ico">💳</span> POS / Billing</a>
+    <a href="appointments.html"><span class="ico">📅</span> Appointments</a>
+    <a href="branches.html"><span class="ico">🏬</span> Branches</a>
+
+    <div class="sidebar-section">People</div>
+    <a href="staff.html"><span class="ico">✂️</span> Staff &amp; Barbers</a>
+    <a href="commission.html"><span class="ico">💰</span> Commissions</a>
+    <a href="payroll.html"><span class="ico">📑</span> Payroll</a>
+    <a href="customers.html"><span class="ico">👥</span> Customers</a>
+
+    <div class="sidebar-section">Catalog</div>
+    <a href="services.html"><span class="ico">🧴</span> Services</a>
+    <a href="inventory.html"><span class="ico">📦</span> Inventory</a>
+    <a href="ecommerce.html"><span class="ico">🛒</span> E-Commerce</a>
+
+    <div class="sidebar-section">Finance</div>
+    <a href="accounts.html"><span class="ico">💵</span> Accounts</a>
+    <a href="reports.html"><span class="ico">📈</span> Reports</a>
+
+    <div class="sidebar-section">Settings</div>
+    <a href="settings.html"><span class="ico">⚙️</span> Configuration</a>
+  </nav>
+
+  <main class="main">
+
+    <div class="action-bar">
+      <div class="breadcrumb"><strong>Dashboard</strong> <span class="sep">/</span> Overview</div>
+      <div class="spacer"></div>
+      <select class="field" style="width:auto;">
+        <option>All Branches</option>
+        <option>Salmiya</option>
+        <option>Hawalli</option>
+        <option>Jahra</option>
+        <option>Avenues Mall</option>
+      </select>
+      <select class="field" style="width:auto;">
+        <option>This Month</option>
+        <option>Today</option>
+        <option>This Week</option>
+        <option>Last 30 days</option>
+      </select>
+      <button class="btn">Export</button>
+      <a href="pos.html" class="btn btn-primary">+ New Sale</a>
+    </div>
+
+    <!-- KPIs -->
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Today's Revenue</div>
+        <div class="kpi-value">847.500 <small style="font-size:14px;color:var(--text-light);">KWD</small></div>
+        <div class="kpi-trend">▲ 12.4% vs yesterday</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Services Today</div>
+        <div class="kpi-value">63</div>
+        <div class="kpi-trend">▲ 8 more than avg</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Online Orders</div>
+        <div class="kpi-value">14</div>
+        <div class="kpi-trend">3 pending dispatch</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Commission Liability</div>
+        <div class="kpi-value">312.250 <small style="font-size:14px;color:var(--text-light);">KWD</small></div>
+        <div class="kpi-trend down">Pending payout this month</div>
+      </div>
+    </div>
+
+    <!-- Charts row -->
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Branch Performance — This Month <small>KWD</small></div>
+        <div class="chart-bars" style="margin-top:30px;">
+          <div class="bar-col" style="height:78%;" data-label="Salmiya" data-value="12,450"></div>
+          <div class="bar-col" style="height:62%;" data-label="Hawalli" data-value="9,870"></div>
+          <div class="bar-col" style="height:45%;" data-label="Jahra" data-value="7,120"></div>
+          <div class="bar-col" style="height:88%;" data-label="Avenues" data-value="14,230"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Sales Channel Split</div>
+        <div class="flex" style="gap:24px;justify-content:center;padding:14px 0;">
+          <div class="donut"></div>
+          <div class="donut-legend">
+            <div><span class="dot" style="background:var(--primary);"></span> POS / Walk-in <strong>55%</strong></div>
+            <div><span class="dot" style="background:var(--accent);"></span> E-Commerce <strong>25%</strong></div>
+            <div><span class="dot" style="background:#ddd;"></span> Appointments <strong>20%</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lower row -->
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Top Barbers — This Month <a href="staff.html" style="font-size:12px;">View all →</a></div>
+        <div style="display:grid;gap:12px;">
+          <div>
+            <div class="flex-between mb-8"><div><strong>Mohamed Ali</strong> <small class="muted">· Salmiya · 187 services</small></div><span><strong>1,420</strong> KWD</span></div>
+            <div class="bar"><div class="bar-fill" style="width:92%;"></div></div>
+          </div>
+          <div>
+            <div class="flex-between mb-8"><div><strong>Ahmed Hassan</strong> <small class="muted">· Avenues · 165 services</small></div><span><strong>1,295</strong> KWD</span></div>
+            <div class="bar"><div class="bar-fill" style="width:84%;"></div></div>
+          </div>
+          <div>
+            <div class="flex-between mb-8"><div><strong>Sari Khalil</strong> <small class="muted">· Hawalli · 142 services</small></div><span><strong>1,080</strong> KWD</span></div>
+            <div class="bar"><div class="bar-fill" style="width:70%;"></div></div>
+          </div>
+          <div>
+            <div class="flex-between mb-8"><div><strong>Khalid Al-Rashed</strong> <small class="muted">· Salmiya · 128 services</small></div><span><strong>912</strong> KWD</span></div>
+            <div class="bar"><div class="bar-fill" style="width:59%;"></div></div>
+          </div>
+          <div>
+            <div class="flex-between mb-8"><div><strong>Yousef Mansour</strong> <small class="muted">· Jahra · 104 services</small></div><span><strong>720</strong> KWD</span></div>
+            <div class="bar"><div class="bar-fill" style="width:47%;"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Recent Activity</div>
+        <table class="list" style="border:none;">
+          <tbody>
+            <tr><td>🧾 INV-2841 · Haircut + Beard</td><td class="muted">Salmiya</td><td class="right"><strong>8.500</strong></td></tr>
+            <tr><td>🛒 ORD-302 · Online order</td><td class="muted">Web</td><td class="right"><strong>14.000</strong></td></tr>
+            <tr><td>✂️ Service done by Mohamed</td><td class="muted">Salmiya</td><td class="right"><strong>5.000</strong></td></tr>
+            <tr><td>📦 Stock transfer to Jahra</td><td class="muted">12 items</td><td class="right"><span class="tag tag-blue">Sent</span></td></tr>
+            <tr><td>🧾 INV-2840 · Hair Color Pkg</td><td class="muted">Avenues</td><td class="right"><strong>22.000</strong></td></tr>
+            <tr><td>💰 Commission payout — March</td><td class="muted">Mohamed Ali</td><td class="right"><span class="tag tag-green">Paid</span></td></tr>
+            <tr><td>📦 Low stock: Beard Oil 50ml</td><td class="muted">Hawalli</td><td class="right"><span class="tag tag-yellow">7 left</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Inventory + alerts -->
+    <div class="card">
+      <div class="card-title">Inventory Alerts <small>Items below reorder level</small></div>
+      <table class="list">
+        <thead>
+          <tr><th>SKU</th><th>Product</th><th>Branch</th><th>Stock</th><th>Reorder Level</th><th>Status</th><th></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>BO-050</td><td>Beard Oil 50ml</td><td>Hawalli</td><td>7</td><td>20</td><td><span class="tag tag-yellow">Low</span></td><td class="right"><button class="btn btn-sm">Reorder</button></td></tr>
+          <tr><td>HG-100</td><td>Hair Gel 100ml</td><td>Jahra</td><td>3</td><td>15</td><td><span class="tag tag-red">Critical</span></td><td class="right"><button class="btn btn-sm btn-primary">Reorder</button></td></tr>
+          <tr><td>SH-250</td><td>Argan Shampoo 250ml</td><td>Avenues</td><td>11</td><td>25</td><td><span class="tag tag-yellow">Low</span></td><td class="right"><button class="btn btn-sm">Reorder</button></td></tr>
+          <tr><td>RZ-DBL</td><td>Razor Blades (Pack)</td><td>All</td><td>6</td><td>30</td><td><span class="tag tag-red">Critical</span></td><td class="right"><button class="btn btn-sm btn-primary">Reorder</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+</div>
+</body>
+</html>

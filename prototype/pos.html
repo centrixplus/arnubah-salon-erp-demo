@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POS / Walk-in Billing — Arnubah & Dabdoob ERP</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-brand">
+    <span class="logo-mark">A&amp;D</span>
+    <span>Arnubah &amp; Dabdoob</span>
+  </div>
+  <div class="topbar-apps">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="pos.html" class="active">POS</a>
+    <a href="branches.html">Branches</a>
+    <a href="staff.html">Staff</a>
+    <a href="inventory.html">Inventory</a>
+    <a href="ecommerce.html">E-Commerce</a>
+    <a href="accounts.html">Accounts</a>
+  </div>
+  <div class="topbar-right">
+    <span class="badge">Salmiya Branch</span>
+    <span>EN | عربي</span>
+    <div class="user-chip">
+      <span class="avatar">CA</span>
+      <span>Cashier</span>
+    </div>
+  </div>
+</div>
+
+<div class="app-shell">
+  <nav class="sidebar">
+    <div class="sidebar-section">Operations</div>
+    <a href="dashboard.html"><span class="ico">📊</span> Dashboard</a>
+    <a href="pos.html" class="active"><span class="ico">💳</span> POS / Billing</a>
+    <a href="appointments.html"><span class="ico">📅</span> Appointments</a>
+    <a href="branches.html"><span class="ico">🏬</span> Branches</a>
+    <div class="sidebar-section">People</div>
+    <a href="staff.html"><span class="ico">✂️</span> Staff &amp; Barbers</a>
+    <a href="commission.html"><span class="ico">💰</span> Commissions</a>
+    <a href="payroll.html"><span class="ico">📑</span> Payroll</a>
+    <a href="customers.html"><span class="ico">👥</span> Customers</a>
+    <div class="sidebar-section">Catalog</div>
+    <a href="services.html"><span class="ico">🧴</span> Services</a>
+    <a href="inventory.html"><span class="ico">📦</span> Inventory</a>
+    <a href="ecommerce.html"><span class="ico">🛒</span> E-Commerce</a>
+    <div class="sidebar-section">Finance</div>
+    <a href="accounts.html"><span class="ico">💵</span> Accounts</a>
+    <a href="reports.html"><span class="ico">📈</span> Reports</a>
+  </nav>
+
+  <main class="main">
+
+    <div class="action-bar">
+      <div class="breadcrumb"><a href="dashboard.html">Operations</a> <span class="sep">/</span> <strong>POS / Walk-in Billing</strong></div>
+      <div class="spacer"></div>
+      <select class="field" style="width:auto;">
+        <option>Salmiya Branch</option>
+        <option>Hawalli Branch</option>
+        <option>Jahra Branch</option>
+        <option>Avenues Mall</option>
+      </select>
+      <span class="tag tag-green">● Cash drawer open</span>
+      <button class="btn">Day Close</button>
+    </div>
+
+    <div class="pos-layout">
+
+      <!-- LEFT: Services + Products -->
+      <div>
+        <div class="card">
+          <div class="card-title">
+            ✂️ Services
+            <input class="field" placeholder="Search services..." style="width:200px;">
+          </div>
+          <div id="service-grid" class="service-grid"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            🧴 Products (Retail)
+            <small>Same inventory as e-commerce</small>
+          </div>
+          <div id="product-grid" class="service-grid"></div>
+        </div>
+
+        <div class="card" style="background:#fafaf6;border-color:#e8e0d2;">
+          <div style="font-size:13px;color:#7a6a4a;">
+            <strong>💡 Demo tip:</strong> click services on the left to add them to the bill →
+            assign each to a barber → set discount & payment → click <strong>Generate Invoice</strong>.
+            Watch how commission is automatically calculated per barber and posted to payroll.
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Cart -->
+      <div>
+        <div class="cart">
+          <div class="cart-header">
+            <span>🧾 Current Bill <small style="font-weight:400;color:var(--text-light);">(<span id="cart-count">0</span> items)</small></span>
+            <span class="muted" style="font-size:11px;">Customer: <strong>Walk-in</strong></span>
+          </div>
+          <div class="cart-items" id="cart-items"></div>
+          <div class="cart-summary">
+            <div class="cart-line"><span>Subtotal</span><span><span id="sum-subtotal">0.000</span> KWD</span></div>
+            <div class="cart-line">
+              <span>Discount</span>
+              <span>
+                <input class="field" id="discount-input" type="number" min="0" max="100" value="0"
+                  style="width:60px;display:inline-block;padding:2px 6px;text-align:right;"
+                  oninput="setDiscount(this.value)">% — <span id="sum-discount">0.000</span>
+              </span>
+            </div>
+            <div class="cart-line total"><span>TOTAL</span><span><span id="sum-total">0.000</span> KWD</span></div>
+
+            <div class="payment-row">
+              <button class="pay-btn active" id="pay-cash"   onclick="setPayment('cash')">💵 Cash</button>
+              <button class="pay-btn"        id="pay-knet"   onclick="setPayment('knet')">💳 KNET</button>
+              <button class="pay-btn"        id="pay-card"   onclick="setPayment('card')">💳 Card</button>
+            </div>
+
+            <button class="btn btn-primary" id="btn-pay" onclick="generateInvoice()" style="width:100%;justify-content:center;padding:10px;font-weight:700;">
+              Generate Invoice
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+</div>
+
+<!-- Invoice modal -->
+<div class="modal-bg" id="modal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>✓ Sale Completed</h3>
+      <button class="close-x" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body" id="invoice-body"></div>
+    <div class="modal-foot">
+      <button class="btn" onclick="window.print()">🖨️ Print</button>
+      <button class="btn" onclick="closeModal()">Email</button>
+      <button class="btn btn-primary" onclick="closeModal()">New Sale</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/pos.js"></script>
+</body>
+</html>

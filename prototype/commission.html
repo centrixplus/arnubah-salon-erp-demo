@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commissions — Arnubah & Dabdoob ERP</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-brand"><span class="logo-mark">A&amp;D</span><span>Arnubah &amp; Dabdoob</span></div>
+  <div class="topbar-apps">
+    <a href="dashboard.html">Dashboard</a><a href="pos.html">POS</a><a href="branches.html">Branches</a>
+    <a href="staff.html" class="active">Staff</a><a href="inventory.html">Inventory</a>
+    <a href="ecommerce.html">E-Commerce</a><a href="accounts.html">Accounts</a>
+  </div>
+  <div class="topbar-right"><span class="badge">All Branches</span><span>EN | عربي</span><div class="user-chip"><span class="avatar">AM</span><span>Admin</span></div></div>
+</div>
+
+<div class="app-shell">
+  <nav class="sidebar">
+    <div class="sidebar-section">Operations</div>
+    <a href="dashboard.html"><span class="ico">📊</span> Dashboard</a>
+    <a href="pos.html"><span class="ico">💳</span> POS / Billing</a>
+    <a href="appointments.html"><span class="ico">📅</span> Appointments</a>
+    <a href="branches.html"><span class="ico">🏬</span> Branches</a>
+    <div class="sidebar-section">People</div>
+    <a href="staff.html"><span class="ico">✂️</span> Staff &amp; Barbers</a>
+    <a href="commission.html" class="active"><span class="ico">💰</span> Commissions</a>
+    <a href="payroll.html"><span class="ico">📑</span> Payroll</a>
+    <a href="customers.html"><span class="ico">👥</span> Customers</a>
+    <div class="sidebar-section">Catalog</div>
+    <a href="services.html"><span class="ico">🧴</span> Services</a>
+    <a href="inventory.html"><span class="ico">📦</span> Inventory</a>
+    <a href="ecommerce.html"><span class="ico">🛒</span> E-Commerce</a>
+    <div class="sidebar-section">Finance</div>
+    <a href="accounts.html"><span class="ico">💵</span> Accounts</a>
+    <a href="reports.html"><span class="ico">📈</span> Reports</a>
+  </nav>
+
+  <main class="main">
+    <div class="action-bar">
+      <div class="breadcrumb"><a href="dashboard.html">People</a> <span class="sep">/</span> <strong>Commissions</strong></div>
+      <div class="spacer"></div>
+      <select class="field" style="width:auto;"><option>April 2026</option><option>March 2026</option><option>February 2026</option></select>
+      <button class="btn">Export CSV</button>
+      <button class="btn btn-primary">💸 Settle All</button>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">Total Commission MTD</div><div class="kpi-value">5,847 <small style="font-size:13px;">KWD</small></div><div class="kpi-trend">22 barbers</div></div>
+      <div class="kpi"><div class="kpi-label">Already Paid</div><div class="kpi-value">3,910 <small style="font-size:13px;">KWD</small></div><div class="kpi-trend">19 barbers settled</div></div>
+      <div class="kpi"><div class="kpi-label">Pending Payout</div><div class="kpi-value">1,937 <small style="font-size:13px;">KWD</small></div><div class="kpi-trend down">3 barbers awaiting</div></div>
+      <div class="kpi"><div class="kpi-label">Avg / Barber</div><div class="kpi-value">266 <small style="font-size:13px;">KWD</small></div><div class="kpi-trend">▲ 12% MoM</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Commission Ledger — April 2026 <small>Auto-posted from every billed service</small></div>
+      <table class="list">
+        <thead>
+          <tr><th>Date</th><th>Invoice</th><th>Service</th><th>Branch</th><th>Barber</th><th>Sale</th><th>%</th><th>Commission</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>26 Apr</td><td>INV-2841</td><td>Haircut + Beard</td><td>Salmiya</td><td>Mohamed Ali</td><td>8.000</td><td>30%</td><td><strong>2.400</strong></td><td><span class="tag tag-yellow">Pending</span></td></tr>
+          <tr><td>26 Apr</td><td>INV-2840</td><td>Hair Color Pkg</td><td>Avenues</td><td>Ahmed Hassan</td><td>22.000</td><td>25%</td><td><strong>5.500</strong></td><td><span class="tag tag-yellow">Pending</span></td></tr>
+          <tr><td>26 Apr</td><td>INV-2839</td><td>Combo Pkg</td><td>Salmiya</td><td>Mohamed Ali</td><td>12.000</td><td>30%</td><td><strong>3.600</strong></td><td><span class="tag tag-yellow">Pending</span></td></tr>
+          <tr><td>26 Apr</td><td>INV-2838</td><td>Royal Shave</td><td>Salmiya</td><td>Khalid Al-Rashed</td><td>6.000</td><td>35%</td><td><strong>2.100</strong></td><td><span class="tag tag-yellow">Pending</span></td></tr>
+          <tr><td>25 Apr</td><td>INV-2820</td><td>Haircut</td><td>Hawalli</td><td>Sari Khalil</td><td>5.000</td><td>28%</td><td><strong>1.400</strong></td><td><span class="tag tag-green">Paid</span></td></tr>
+          <tr><td>25 Apr</td><td>INV-2819</td><td>Hair Color</td><td>Avenues</td><td>Farid Abdulla</td><td>20.000</td><td>32%</td><td><strong>6.400</strong></td><td><span class="tag tag-green">Paid</span></td></tr>
+          <tr><td>25 Apr</td><td>INV-2818</td><td>Combo Pkg</td><td>Salmiya</td><td>Mohamed Ali</td><td>12.000</td><td>30%</td><td><strong>3.600</strong></td><td><span class="tag tag-green">Paid</span></td></tr>
+          <tr><td>25 Apr</td><td>INV-2817</td><td>Beard Trim</td><td>Jahra</td><td>Yousef Mansour</td><td>2.500</td><td>20%</td><td><strong>0.500</strong></td><td><span class="tag tag-green">Paid</span></td></tr>
+          <tr><td>24 Apr</td><td>INV-2799</td><td>Royal Shave</td><td>Avenues</td><td>Ahmed Hassan</td><td>8.000</td><td>25%</td><td><strong>2.000</strong></td><td><span class="tag tag-green">Paid</span></td></tr>
+          <tr><td>24 Apr</td><td>INV-2798</td><td>Hair Color</td><td>Hawalli</td><td>Rami Aziz</td><td>15.000</td><td>28%</td><td><strong>4.200</strong></td><td><span class="tag tag-green">Paid</span></td></tr>
+        </tbody>
+      </table>
+      <div class="muted" style="margin-top:8px;font-size:12px;">Showing 10 of 1,247 entries this month. Each row links back to the originating invoice.</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Top Earners — This Month</div>
+        <div style="display:grid;gap:12px;">
+          <div><div class="flex-between mb-8"><strong>Mohamed Ali</strong><strong>1,420 KWD</strong></div><div class="bar"><div class="bar-fill" style="width:100%;"></div></div></div>
+          <div><div class="flex-between mb-8"><strong>Ahmed Hassan</strong><strong>1,295 KWD</strong></div><div class="bar"><div class="bar-fill" style="width:91%;"></div></div></div>
+          <div><div class="flex-between mb-8"><strong>Sari Khalil</strong><strong>1,080 KWD</strong></div><div class="bar"><div class="bar-fill" style="width:76%;"></div></div></div>
+          <div><div class="flex-between mb-8"><strong>Farid Abdulla</strong><strong>944 KWD</strong></div><div class="bar"><div class="bar-fill" style="width:66%;"></div></div></div>
+          <div><div class="flex-between mb-8"><strong>Khalid Al-Rashed</strong><strong>912 KWD</strong></div><div class="bar"><div class="bar-fill" style="width:64%;"></div></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Service Mix — Where Commission Comes From</div>
+        <div class="flex" style="gap:24px;justify-content:center;padding:14px 0;">
+          <div class="donut" style="background: conic-gradient(var(--primary) 0% 38%, var(--accent) 38% 60%, #875a7b 60% 78%, #ddd 78% 100%);"></div>
+          <div class="donut-legend">
+            <div><span class="dot" style="background:var(--primary);"></span> Hair Color &amp; Treatments <strong>38%</strong></div>
+            <div><span class="dot" style="background:var(--accent);"></span> Combo Packages <strong>22%</strong></div>
+            <div><span class="dot" style="background:#875a7b;"></span> Haircut + Beard <strong>18%</strong></div>
+            <div><span class="dot" style="background:#ddd;"></span> Other services <strong>22%</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+</body>
+</html>
