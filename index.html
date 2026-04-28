@@ -35,8 +35,8 @@
   h1 .accent { color: #d4a017; }
   .sub { font-size: 16px; opacity: 0.85; max-width: 600px; margin: 0 auto; }
 
-  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  @media (max-width: 720px) { .cards { grid-template-columns: 1fr; } h1 { font-size: 32px; } }
+  .cards { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+  @media (max-width: 880px) { .cards { grid-template-columns: 1fr; } h1 { font-size: 32px; } }
   .card {
     background: rgba(255,255,255,0.08);
     border: 1px solid rgba(255,255,255,0.18);
@@ -85,15 +85,21 @@
 
     <a class="card" href="prototype/index.html">
       <div class="ico">🖥️</div>
-      <span class="tag">LIVE PROTOTYPE</span>
-      <h3 style="margin-top:14px;">Launch Demo System <span class="arrow">→</span></h3>
-      <p>Clickable Odoo-style ERP — login screen, dashboard, working POS with live commission calculation, branches, staff &amp; commission, inventory, e-commerce, barber portal.</p>
+      <span class="tag">ADMIN / ERP</span>
+      <h3 style="margin-top:14px;">Launch Admin Demo <span class="arrow">→</span></h3>
+      <p>Odoo-style back-office — POS, walk-in queue with any-barber commission flow, dashboard, staff portal, inventory, accounts, full ERP.</p>
+    </a>
+
+    <a class="card" href="customer-site/index.html">
+      <div class="ico">🌐</div>
+      <span class="tag">CUSTOMER SITE</span>
+      <h3 style="margin-top:14px;">Launch Customer Site <span class="arrow">→</span></h3>
+      <p>Public-facing site for Arnubah's customers — book appointments, request home visit service, browse products, pay online via KNET / MyFatoorah / Tap.</p>
     </a>
   </div>
 
   <div class="foot">
-    Open <strong>proposal.html</strong> for the document · Open <strong>prototype/index.html</strong> for the demo<br>
-    Both work fully offline · No internet required
+    Three deliverables — open any to demo · No install needed · Works offline
   </div>
 
 </div>

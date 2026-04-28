@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout — Arnubah & Dabdoob</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <a href="index.html" class="brand">
+    <div class="brand-logo">A&amp;D</div>
+    <div class="brand-name">Arnubah <span class="accent">& Dabdoob</span></div>
+  </a>
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="book.html">Book Appointment</a>
+    <a href="home-visit.html">Home Visit</a>
+    <a href="#shop">Shop</a>
+    <span class="lang">عربي</span>
+    <a href="#" class="cart-icon">🛒</a>
+    <a href="#" class="btn-login">Sign In</a>
+  </nav>
+</header>
+
+<div class="booking-shell">
+
+  <div class="booking-head">
+    <h2>💳 Secure Checkout</h2>
+    <div class="sub">SSL encrypted · Trusted Kuwait gateways · Refundable up to 2hrs before</div>
+  </div>
+
+  <div class="steps">
+    <div class="step done"><span class="num">✓</span> Service</div>
+    <div class="step done"><span class="num">✓</span> Details</div>
+    <div class="step done"><span class="num">✓</span> Confirm</div>
+    <div class="step active"><span class="num">4</span> Pay</div>
+  </div>
+
+  <div class="booking-body">
+
+    <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:28px;">
+
+      <!-- LEFT — Payment methods -->
+      <div>
+        <h3 style="font-family:Georgia,serif;color:var(--primary);margin-bottom:14px;">Choose Payment Method</h3>
+        <div style="display:grid;gap:10px;">
+          <div class="pay-method active">
+            <div class="pay-ico">💳</div>
+            <div class="pay-info">
+              <strong>KNET</strong>
+              <span>Pay with your Kuwait debit card · Most popular</span>
+            </div>
+            <div class="check"></div>
+          </div>
+          <div class="pay-method">
+            <div class="pay-ico">💳</div>
+            <div class="pay-info">
+              <strong>MyFatoorah</strong>
+              <span>KNET, Visa, MasterCard, Apple Pay, Google Pay</span>
+            </div>
+            <div class="check"></div>
+          </div>
+          <div class="pay-method">
+            <div class="pay-ico">📱</div>
+            <div class="pay-info">
+              <strong>Tap Payments</strong>
+              <span>Visa / MasterCard / Apple Pay</span>
+            </div>
+            <div class="check"></div>
+          </div>
+          <div class="pay-method">
+            <div class="pay-ico">💵</div>
+            <div class="pay-info">
+              <strong>Pay in Store / On Arrival</strong>
+              <span>For appointments — pay cash or card when you arrive</span>
+            </div>
+            <div class="check"></div>
+          </div>
+        </div>
+
+        <h3 style="font-family:Georgia,serif;color:var(--primary);margin:30px 0 14px;">Card Details</h3>
+        <div class="field-block">
+          <label class="field-lbl">Card Number</label>
+          <input class="input" placeholder="•••• •••• •••• ••••" value="">
+        </div>
+        <div class="row-2">
+          <div class="field-block">
+            <label class="field-lbl">Expiry</label>
+            <input class="input" placeholder="MM / YY">
+          </div>
+          <div class="field-block">
+            <label class="field-lbl">CVV</label>
+            <input class="input" placeholder="•••">
+          </div>
+        </div>
+        <div class="field-block">
+          <label class="field-lbl">Cardholder Name</label>
+          <input class="input" placeholder="Name as shown on card">
+        </div>
+
+        <div style="background:#f5f5f5;border-radius:8px;padding:14px;font-size:12px;color:var(--muted);margin-top:16px;display:flex;gap:10px;align-items:center;">
+          <span style="font-size:18px;">🔒</span>
+          <div>Your payment is processed securely by KNET / MyFatoorah / Tap. We never store your card details.</div>
+        </div>
+      </div>
+
+      <!-- RIGHT — Order summary -->
+      <div>
+        <div class="summary-box" style="position:sticky;top:90px;">
+          <h4>Order Summary</h4>
+          <div style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;font-weight:700;">🏠 Home Visit Booking</div>
+
+          <div class="summary-line"><span>Haircut</span><strong>5.000</strong></div>
+          <div class="summary-line"><span>Combo Pkg</span><strong>12.000</strong></div>
+          <div class="summary-line" style="border-top:1px solid #d4c189;margin-top:8px;padding-top:8px;"><span>Services subtotal</span><strong>17.000 KWD</strong></div>
+          <div class="summary-line"><span>Home visit charge</span><strong>10.000 KWD</strong></div>
+
+          <div class="summary-line total"><span>Total to Pay</span><strong>27.000 KWD</strong></div>
+
+          <div style="margin-top:16px;padding-top:14px;border-top:1px solid #e6d9b8;font-size:12px;color:var(--muted);">
+            <div style="margin-bottom:6px;"><strong style="color:var(--primary);">📍 Address:</strong> Salmiya, Block 11, Street 5, House 42</div>
+            <div style="margin-bottom:6px;"><strong style="color:var(--primary);">🕐 Time:</strong> Tue 28 Apr · 2 PM – 4 PM</div>
+            <div><strong style="color:var(--primary);">👤 Customer:</strong> Bader Al-Hajri</div>
+          </div>
+        </div>
+
+        <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:12px;font-size:12px;color:#166534;margin-top:14px;">
+          ✓ Free cancellation up to 2 hours before your slot · Full refund issued automatically.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="booking-foot">
+    <a href="home-visit.html" style="color:var(--muted);font-size:13px;">← Back</a>
+    <a href="confirmed.html" class="btn-cta">🔒 Pay 27.000 KWD Securely</a>
+  </div>
+
+</div>
+
+<footer class="site-foot">
+  <div class="foot-bottom">
+    © 2026 Arnubah &amp; Dabdoob · Powered by <strong>Centrix Plus</strong>
+  </div>
+</footer>
+
+</body>
+</html>

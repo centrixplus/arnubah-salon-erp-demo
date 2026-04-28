@@ -23,6 +23,8 @@ const BARBERS = [
   { id: 'b4', name: 'Khalid Al-Rashed',branch: 'Salmiya', rate: 30 },
   { id: 'b5', name: 'Yousef Mansour',  branch: 'Jahra',   rate: 25 },
 ];
+// Special "open queue" entry — assigned to whichever barber claims the ticket
+const QUEUE_OPTION = { id: 'queue', name: '🎫 From open queue (any barber)', branch: '—', rate: 0 };
 
 let cart = [];
 let payment = 'cash';
@@ -70,7 +72,8 @@ function addToCart(item, isProduct) {
     name: item.name,
     price: item.price,
     isProduct,
-    barberId: isProduct ? null : BARBERS[0].id,
+    // Default to "from queue" — cashier picks specific barber if customer pre-selected one
+    barberId: isProduct ? null : 'queue',
     commissionPct: isProduct ? 0 : (item.commission || 30),
   });
   renderCart();
@@ -101,13 +104,20 @@ function renderCart() {
       row.className = 'cart-row';
       const barberSelect = item.isProduct ? '<div class="meta">Product · no barber</div>' :
         `<select class="field" onchange="setBarber(${item.uid},this.value)">
-          ${BARBERS.map(b => `<option value="${b.id}" ${b.id===item.barberId?'selected':''}>${b.name} (${b.branch})</option>`).join('')}
+          <option value="queue" ${item.barberId==='queue'?'selected':''}>${QUEUE_OPTION.name}</option>
+          <optgroup label="── Pre-selected barber ──">
+            ${BARBERS.map(b => `<option value="${b.id}" ${b.id===item.barberId?'selected':''}>${b.name} (${b.branch})</option>`).join('')}
+          </optgroup>
         </select>`;
+      const flowNote = item.isProduct ? '' :
+        (item.barberId === 'queue'
+          ? `<div class="meta" style="margin-top:3px;color:#d4a017;">⚡ Open queue — barber who claims earns ${item.commissionPct}%</div>`
+          : `<div class="meta" style="margin-top:3px;">✓ Pre-selected · Commission: ${item.commissionPct}%</div>`);
       row.innerHTML = `
         <div>
           <div class="name">${item.name}</div>
           ${barberSelect}
-          ${item.isProduct ? '' : `<div class="meta" style="margin-top:3px;">Commission: ${item.commissionPct}%</div>`}
+          ${flowNote}
         </div>
         <div style="text-align:right;">
           <div class="price">${fmt(item.price)}</div>
@@ -151,12 +161,17 @@ function generateInvoice() {
   const invNo = 'INV-' + (invoiceCounter++);
   const date = new Date().toLocaleString('en-GB', { dateStyle:'medium', timeStyle:'short' });
 
-  // Commission calculations
+  // Commission calculations — "queue" tickets stay unassigned until claimed
   const commissionByBarber = {};
+  let queueLiability = 0;
   cart.forEach(item => {
     if (item.isProduct) return;
     const itemAfterDiscount = item.price * (1 - discount/100);
     const com = itemAfterDiscount * item.commissionPct / 100;
+    if (item.barberId === 'queue') {
+      queueLiability += com;
+      return;
+    }
     if (!commissionByBarber[item.barberId]) {
       const b = BARBERS.find(x => x.id === item.barberId);
       commissionByBarber[item.barberId] = { name: b.name, branch: b.branch, total: 0, items: [] };
@@ -174,7 +189,14 @@ function generateInvoice() {
     <hr>`;
 
   cart.forEach(item => {
-    const barber = item.isProduct ? '' : ` <small style="color:#888;">[${BARBERS.find(b=>b.id===item.barberId).name}]</small>`;
+    let barber = '';
+    if (!item.isProduct) {
+      if (item.barberId === 'queue') {
+        barber = ` <small style="color:#d4a017;">[⚡ from queue]</small>`;
+      } else {
+        barber = ` <small style="color:#888;">[${BARBERS.find(b=>b.id===item.barberId).name}]</small>`;
+      }
+    }
     receipt += `<div class="row"><span>${item.name}${barber}</span><span>${fmt(item.price)}</span></div>`;
   });
 
@@ -190,10 +212,17 @@ function generateInvoice() {
   let commissionHtml = '<div class="commission-box"><div class="title">💰 Commission Liability Recorded</div>';
   let totalCom = 0;
   Object.values(commissionByBarber).forEach(b => {
-    commissionHtml += `<div style="font-size:12px;margin-bottom:4px;"><strong>${b.name}</strong> <small style="color:#888;">(${b.branch})</small> — <strong style="color:#714B67;">${fmt(b.total)} KWD</strong></div>`;
+    commissionHtml += `<div style="font-size:12px;margin-bottom:4px;"><strong>${b.name}</strong> <small style="color:#888;">(${b.branch})</small> — <strong style="color:#714B67;">${fmt(b.total)} KWD</strong> <small style="color:#666;">· pre-selected</small></div>`;
     totalCom += b.total;
   });
-  commissionHtml += `<div style="border-top:1px dashed #d4b97a;margin-top:6px;padding-top:6px;font-size:12px;"><strong>Total commission posted:</strong> ${fmt(totalCom)} KWD <small style="color:#888;">→ Payroll module (pending settlement)</small></div></div>`;
+  if (queueLiability > 0) {
+    commissionHtml += `<div style="font-size:12px;margin-bottom:4px;background:#fff7e6;padding:6px 8px;border-radius:4px;border-left:3px solid #d4a017;">
+      <strong>⚡ Open queue commission</strong> — <strong style="color:#714B67;">${fmt(queueLiability)} KWD</strong>
+      <div style="color:#666;margin-top:2px;">Held in suspense — credited to whichever barber claims the ticket from the queue screen.</div>
+    </div>`;
+    totalCom += queueLiability;
+  }
+  commissionHtml += `<div style="border-top:1px dashed #d4b97a;margin-top:6px;padding-top:6px;font-size:12px;"><strong>Total commission posted:</strong> ${fmt(totalCom)} KWD <small style="color:#888;">→ Payroll module</small></div></div>`;
 
   $('#invoice-body').innerHTML = receipt + commissionHtml;
   $('#modal').classList.add('show');

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Visit Service — Arnubah & Dabdoob</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <a href="index.html" class="brand">
+    <div class="brand-logo">A&amp;D</div>
+    <div class="brand-name">Arnubah <span class="accent">& Dabdoob</span></div>
+  </a>
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="book.html">Book Appointment</a>
+    <a href="home-visit.html" class="active">Home Visit</a>
+    <a href="#shop">Shop</a>
+    <span class="lang">عربي</span>
+    <a href="#" class="cart-icon">🛒</a>
+    <a href="#" class="btn-login">Sign In</a>
+  </nav>
+</header>
+
+<!-- Hero strip -->
+<section style="padding:50px 24px;background:linear-gradient(135deg,#1a1a1a 0%,#2d2d2d 100%);color:#fff;text-align:center;">
+  <div style="max-width:680px;margin:0 auto;">
+    <div style="color:var(--accent);font-size:12px;letter-spacing:3px;font-weight:700;margin-bottom:10px;">🏠 HOME VISIT SERVICE</div>
+    <h1 style="font-family:Georgia,serif;font-size:42px;line-height:1.1;letter-spacing:-0.5px;">We come to <span style="color:var(--accent);font-style:italic;">your home</span>.</h1>
+    <p style="opacity:0.85;margin-top:14px;font-size:15px;">Same expert barbers, same quality — at your home or office. Anywhere in Kuwait. <strong>+10 KWD</strong> service charge added to your booking.</p>
+  </div>
+</section>
+
+<div class="booking-shell" style="margin-top:-30px;position:relative;z-index:2;">
+
+  <div class="booking-head">
+    <h2>🏠 Request Home Visit</h2>
+    <div class="sub">Pick services, address, time. Pay online. We arrive on time.</div>
+  </div>
+
+  <div class="steps">
+    <div class="step active"><span class="num">1</span> Services</div>
+    <div class="step"><span class="num">2</span> Address &amp; Time</div>
+    <div class="step"><span class="num">3</span> Confirm</div>
+    <div class="step"><span class="num">4</span> Pay</div>
+  </div>
+
+  <div class="booking-body">
+
+    <h3 style="font-family:Georgia,serif;color:var(--primary);margin-bottom:6px;">Pick Services</h3>
+    <p style="color:var(--muted);font-size:13px;margin-bottom:16px;">Select one or more services. Multiple services for the same person, or for the whole family.</p>
+
+    <div class="pick-grid cols-3">
+      <div class="pick active">
+        <div class="ico">💇‍♂️</div>
+        <div class="name">Haircut</div>
+        <div class="meta">30 min</div>
+        <div class="price">5.000</div>
+      </div>
+      <div class="pick">
+        <div class="ico">🧔</div>
+        <div class="name">Beard Trim</div>
+        <div class="meta">15 min</div>
+        <div class="price">3.000</div>
+      </div>
+      <div class="pick">
+        <div class="ico">🪒</div>
+        <div class="name">Royal Shave</div>
+        <div class="meta">25 min</div>
+        <div class="price">6.000</div>
+      </div>
+      <div class="pick">
+        <div class="ico">👦</div>
+        <div class="name">Kids Haircut</div>
+        <div class="meta">20 min</div>
+        <div class="price">3.500</div>
+      </div>
+      <div class="pick">
+        <div class="ico">🎨</div>
+        <div class="name">Hair Color</div>
+        <div class="meta">60 min</div>
+        <div class="price">15.000</div>
+      </div>
+      <div class="pick active">
+        <div class="ico">✨</div>
+        <div class="name">Combo Pkg</div>
+        <div class="meta">60 min</div>
+        <div class="price">12.000</div>
+      </div>
+    </div>
+
+    <!-- Address -->
+    <h3 style="font-family:Georgia,serif;color:var(--primary);margin:30px 0 14px;">Your Address</h3>
+    <div class="row-2">
+      <div class="field-block">
+        <label class="field-lbl">Area / Governorate</label>
+        <select class="input">
+          <option>Salmiya</option>
+          <option>Hawalli</option>
+          <option>Kuwait City</option>
+          <option>Jahra</option>
+          <option>Fahaheel</option>
+          <option>Ahmadi</option>
+          <option>Mahboula</option>
+          <option>Mangaf</option>
+        </select>
+      </div>
+      <div class="field-block">
+        <label class="field-lbl">Block</label>
+        <input class="input" placeholder="e.g. Block 11">
+      </div>
+    </div>
+    <div class="row-2">
+      <div class="field-block">
+        <label class="field-lbl">Street</label>
+        <input class="input" placeholder="Street name / number">
+      </div>
+      <div class="field-block">
+        <label class="field-lbl">House / Building</label>
+        <input class="input" placeholder="e.g. House 42 or Building 8 Floor 3">
+      </div>
+    </div>
+    <div class="field-block">
+      <label class="field-lbl">Additional Directions (Optional)</label>
+      <textarea class="input" rows="2" placeholder="e.g. White gate, near the mosque"></textarea>
+    </div>
+
+    <!-- Date / time -->
+    <h3 style="font-family:Georgia,serif;color:var(--primary);margin:30px 0 14px;">When Should We Arrive?</h3>
+    <div class="pick-grid cols-5">
+      <div class="pick"><div class="meta">SUN</div><div class="name">26 Apr</div><div class="meta">Today</div></div>
+      <div class="pick"><div class="meta">MON</div><div class="name">27 Apr</div><div class="meta">Tomorrow</div></div>
+      <div class="pick active"><div class="meta">TUE</div><div class="name">28 Apr</div></div>
+      <div class="pick"><div class="meta">WED</div><div class="name">29 Apr</div></div>
+      <div class="pick"><div class="meta">THU</div><div class="name">30 Apr</div></div>
+    </div>
+
+    <h4 style="margin:18px 0 10px;font-size:14px;color:var(--muted);">Pick Time Window</h4>
+    <div class="pick-grid cols-4">
+      <div class="pick"><div class="name">10 AM – 12 PM</div></div>
+      <div class="pick"><div class="name">12 PM – 2 PM</div></div>
+      <div class="pick active"><div class="name">2 PM – 4 PM</div></div>
+      <div class="pick"><div class="name">4 PM – 6 PM</div></div>
+      <div class="pick"><div class="name">6 PM – 8 PM</div></div>
+      <div class="pick"><div class="name">8 PM – 10 PM</div></div>
+    </div>
+
+    <!-- Customer info -->
+    <h3 style="font-family:Georgia,serif;color:var(--primary);margin:30px 0 14px;">Your Details</h3>
+    <div class="row-2">
+      <div class="field-block">
+        <label class="field-lbl">Full Name</label>
+        <input class="input" placeholder="e.g. Bader Al-Hajri">
+      </div>
+      <div class="field-block">
+        <label class="field-lbl">Phone Number</label>
+        <input class="input" type="tel" placeholder="+965 6XXX XXXX">
+      </div>
+    </div>
+    <div class="field-block">
+      <label class="field-lbl">Email (for receipt)</label>
+      <input class="input" type="email" placeholder="you@example.com">
+    </div>
+
+    <!-- Summary -->
+    <div class="summary-box" style="margin-top:24px;">
+      <h4>Booking Summary</h4>
+      <div class="summary-line"><span>Haircut × 1</span><strong>5.000 KWD</strong></div>
+      <div class="summary-line"><span>Combo Pkg × 1</span><strong>12.000 KWD</strong></div>
+      <div class="summary-line"><span>Subtotal</span><strong>17.000 KWD</strong></div>
+      <div class="summary-line"><span>Home Visit Charge</span><strong>10.000 KWD</strong></div>
+      <div class="summary-line total"><span>Total</span><strong>27.000 KWD</strong></div>
+    </div>
+
+  </div>
+
+  <div class="booking-foot">
+    <a href="index.html" style="color:var(--muted);font-size:13px;">← Back to home</a>
+    <a href="checkout.html" class="btn-cta">Continue to Payment →</a>
+  </div>
+
+</div>
+
+<footer class="site-foot">
+  <div class="foot-bottom">
+    © 2026 Arnubah &amp; Dabdoob · Powered by <strong>Centrix Plus</strong>
+  </div>
+</footer>
+
+</body>
+</html>
